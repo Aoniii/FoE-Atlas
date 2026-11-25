@@ -713,69 +713,6 @@
         }
       ]
     },
-    "TomorrowEra": {
-      "passive": {
-        "population": 4244,
-        "happiness": 5140
-      },
-      "production": [
-        {
-          "kind": "guaranteed",
-          "rewards": [
-            {
-              "type": "stat",
-              "stat": "coins",
-              "amount": 60300
-            }
-          ]
-        },
-        {
-          "kind": "random",
-          "options": [
-            {
-              "chance": 5,
-              "rewards": [
-                {
-                  "type": "stat",
-                  "stat": "goods",
-                  "amount": 5
-                }
-              ]
-            },
-            {
-              "chance": 50,
-              "rewards": [
-                {
-                  "type": "item",
-                  "id": "large_medals",
-                  "name": {
-                    "fr": "Medals",
-                    "en": "Medals"
-                  },
-                  "amount": 4625,
-                  "icon": "https://foeen.innogamescdn.com/assets/shared/icons/large_medals.png"
-                }
-              ]
-            },
-            {
-              "chance": 45,
-              "rewards": [
-                {
-                  "type": "item",
-                  "id": "large_supplies",
-                  "name": {
-                    "fr": "Supplies",
-                    "en": "Supplies"
-                  },
-                  "amount": 94500,
-                  "icon": "https://foeen.innogamescdn.com/assets/shared/icons/large_supplies.png"
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
     "FutureEra": {
       "passive": {
         "population": 4747,

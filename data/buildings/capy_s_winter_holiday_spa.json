@@ -643,63 +643,6 @@
         }
       ]
     },
-    "TomorrowEra": {
-      "passive": {
-        "atk_army_att_classic": 9,
-        "atk_army_def_classic": 11,
-        "def_army_att_classic": 24,
-        "population": -4811,
-        "happiness": -5860
-      },
-      "production": [
-        {
-          "kind": "guaranteed",
-          "rewards": [
-            {
-              "type": "stat",
-              "stat": "goods_prev",
-              "amount": 36
-            }
-          ]
-        },
-        {
-          "kind": "random",
-          "motivated": true,
-          "options": [
-            {
-              "chance": 75,
-              "rewards": [
-                {
-                  "type": "item",
-                  "id": "fragment_fragment_of_renovation_kit",
-                  "name": {
-                    "fr": "Fragment of Renovation Kit",
-                    "en": "Fragment of Renovation Kit"
-                  },
-                  "amount": 1,
-                  "icon": "https://foeen.innogamescdn.com/assets/shared/icons/icon_fragment-5b82798da.png"
-                }
-              ]
-            },
-            {
-              "chance": 25,
-              "rewards": [
-                {
-                  "type": "item",
-                  "id": "fragment_fragments_of_one_up_kit",
-                  "name": {
-                    "fr": "Fragments of One Up Kit",
-                    "en": "Fragments of One Up Kit"
-                  },
-                  "amount": 5,
-                  "icon": "https://foeen.innogamescdn.com/assets/shared/icons/icon_fragment-5b82798da.png"
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
     "FutureEra": {
       "passive": {
         "atk_army_att_classic": 9,

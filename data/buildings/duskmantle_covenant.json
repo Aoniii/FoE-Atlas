@@ -702,68 +702,6 @@
         }
       ]
     },
-    "TomorrowEra": {
-      "passive": {
-        "atk_army_def_ge": 100,
-        "atk_army_att_classic": 95,
-        "atk_army_def_classic": 95,
-        "population": -8730
-      },
-      "production": [
-        {
-          "kind": "guaranteed",
-          "rewards": [
-            {
-              "type": "stat",
-              "stat": "medals",
-              "amount": 2110
-            }
-          ]
-        },
-        {
-          "kind": "guaranteed",
-          "motivated": true,
-          "rewards": [
-            {
-              "type": "stat",
-              "stat": "goods",
-              "amount": 100
-            },
-            {
-              "type": "stat",
-              "stat": "units",
-              "amount": 20
-            }
-          ]
-        },
-        {
-          "kind": "random",
-          "motivated": true,
-          "options": [
-            {
-              "chance": 50,
-              "rewards": [
-                {
-                  "type": "stat",
-                  "stat": "goods",
-                  "amount": 100
-                }
-              ]
-            },
-            {
-              "chance": 50,
-              "rewards": [
-                {
-                  "type": "stat",
-                  "stat": "units",
-                  "amount": 1
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
     "FutureEra": {
       "passive": {
         "atk_army_def_ge": 100,

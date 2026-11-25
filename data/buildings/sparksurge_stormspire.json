@@ -680,66 +680,6 @@
         }
       ]
     },
-    "TomorrowEra": {
-      "passive": {
-        "atk_army_att_classic": 5,
-        "population": -435,
-        "happiness": -820
-      },
-      "production": [
-        {
-          "kind": "guaranteed",
-          "rewards": [
-            {
-              "type": "stat",
-              "stat": "goods",
-              "amount": 1
-            }
-          ]
-        },
-        {
-          "kind": "random",
-          "motivated": true,
-          "options": [
-            {
-              "chance": 40,
-              "rewards": [
-                {
-                  "type": "stat",
-                  "stat": "fp",
-                  "amount": 2
-                }
-              ]
-            },
-            {
-              "chance": 10,
-              "rewards": [
-                {
-                  "type": "stat",
-                  "stat": "fp",
-                  "amount": 4
-                }
-              ]
-            },
-            {
-              "chance": 50,
-              "rewards": [
-                {
-                  "type": "item",
-                  "id": "fragment_fragment_of_daunting_tower_active",
-                  "name": {
-                    "fr": "Fragment of Daunting Tower - Active",
-                    "en": "Fragment of Daunting Tower - Active"
-                  },
-                  "amount": 1,
-                  "icon": "https://foeen.innogamescdn.com/assets/shared/icons/icon_fragment-5b82798da.png"
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
     "FutureEra": {
       "passive": {
         "atk_army_att_classic": 5,

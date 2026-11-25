@@ -713,69 +713,6 @@
         }
       ]
     },
-    "TomorrowEra": {
-      "passive": {
-        "atk_army_att_gbg": 4,
-        "def_army_att_qi": 4,
-        "def_army_def_ge": 4,
-        "qi_coins_boost": 1,
-        "population": -310
-      },
-      "production": [
-        {
-          "kind": "guaranteed",
-          "rewards": [
-            {
-              "type": "stat",
-              "stat": "goods",
-              "amount": 5
-            }
-          ]
-        },
-        {
-          "kind": "guaranteed",
-          "motivated": true,
-          "rewards": [
-            {
-              "type": "stat",
-              "stat": "guild_goods",
-              "amount": 10
-            },
-            {
-              "type": "stat",
-              "stat": "units",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "kind": "random",
-          "motivated": true,
-          "options": [
-            {
-              "chance": 33,
-              "rewards": [
-                {
-                  "type": "stat",
-                  "stat": "fp",
-                  "amount": 8
-                }
-              ]
-            },
-            {
-              "chance": 67,
-              "rewards": [
-                {
-                  "type": "stat",
-                  "stat": "units",
-                  "amount": 1
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
     "FutureEra": {
       "passive": {
         "atk_army_att_gbg": 4,

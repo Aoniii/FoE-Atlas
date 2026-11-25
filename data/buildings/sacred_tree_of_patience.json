@@ -702,68 +702,6 @@
         }
       ]
     },
-    "TomorrowEra": {
-      "passive": {
-        "atk_army_def_classic": 2,
-        "atk_army_def_gbg": 1,
-        "def_army_def_classic": 2,
-        "def_army_def_ge": 2
-      },
-      "production": [
-        {
-          "kind": "guaranteed",
-          "rewards": [
-            {
-              "type": "stat",
-              "stat": "coins",
-              "amount": 2680
-            }
-          ]
-        },
-        {
-          "kind": "guaranteed",
-          "motivated": true,
-          "rewards": [
-            {
-              "type": "stat",
-              "stat": "goods",
-              "amount": 5
-            }
-          ]
-        },
-        {
-          "kind": "random",
-          "motivated": true,
-          "options": [
-            {
-              "chance": 25,
-              "rewards": [
-                {
-                  "type": "stat",
-                  "stat": "fp",
-                  "amount": 8
-                }
-              ]
-            },
-            {
-              "chance": 75,
-              "rewards": [
-                {
-                  "type": "item",
-                  "id": "motivate_one",
-                  "name": {
-                    "fr": "x Self Aid Kits",
-                    "en": "x Self Aid Kits"
-                  },
-                  "amount": 2,
-                  "icon": "https://foeen.innogamescdn.com/assets/shared/icons/motivate_one-cc1679c90.png"
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
     "FutureEra": {
       "passive": {
         "atk_army_def_classic": 2,

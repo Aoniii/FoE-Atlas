@@ -548,54 +548,6 @@
         }
       ]
     },
-    "TomorrowEra": {
-      "passive": {
-        "happiness": 10900
-      },
-      "production": [
-        {
-          "kind": "guaranteed",
-          "rewards": [
-            {
-              "type": "stat",
-              "stat": "medals",
-              "amount": 1890
-            },
-            {
-              "type": "stat",
-              "stat": "supplies",
-              "amount": 27000
-            }
-          ]
-        },
-        {
-          "kind": "random",
-          "motivated": true,
-          "options": [
-            {
-              "chance": 25,
-              "rewards": [
-                {
-                  "type": "stat",
-                  "stat": "fp",
-                  "amount": 180
-                }
-              ]
-            },
-            {
-              "chance": 75,
-              "rewards": [
-                {
-                  "type": "stat",
-                  "stat": "goods",
-                  "amount": 60
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
     "FutureEra": {
       "passive": {
         "happiness": 13060

@@ -691,67 +691,6 @@
         }
       ]
     },
-    "TomorrowEra": {
-      "passive": {},
-      "production": [
-        {
-          "kind": "guaranteed",
-          "rewards": [
-            {
-              "type": "stat",
-              "stat": "coins",
-              "amount": 1470
-            }
-          ]
-        },
-        {
-          "kind": "guaranteed",
-          "motivated": true,
-          "rewards": [
-            {
-              "type": "stat",
-              "stat": "fp",
-              "amount": 1
-            }
-          ]
-        },
-        {
-          "kind": "random",
-          "options": [
-            {
-              "chance": 50,
-              "rewards": [
-                {
-                  "type": "item",
-                  "id": "boost_coins_large",
-                  "name": {
-                    "fr": "Coin Boost",
-                    "en": "Coin Boost"
-                  },
-                  "amount": 100,
-                  "icon": "https://foeen.innogamescdn.com/assets/shared/icons/boost_coins_large-469eb65e9.png"
-                }
-              ]
-            },
-            {
-              "chance": 50,
-              "rewards": [
-                {
-                  "type": "item",
-                  "id": "rush_mass_coins_medium",
-                  "name": {
-                    "fr": "h Mass Coin Rush",
-                    "en": "h Mass Coin Rush"
-                  },
-                  "amount": 8,
-                  "icon": "https://foeen.innogamescdn.com/assets/shared/icons/rush_mass_coins_medium-0a2bf16ed.png"
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
     "FutureEra": {
       "passive": {},
       "production": [

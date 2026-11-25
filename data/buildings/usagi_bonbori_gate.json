@@ -713,69 +713,6 @@
         }
       ]
     },
-    "TomorrowEra": {
-      "passive": {
-        "atk_army_att_gbg": 7,
-        "atk_army_att_classic": 7,
-        "atk_army_def_classic": 7,
-        "atk_army_att_ge": 10,
-        "atk_army_def_ge": 10,
-        "population": -1870
-      },
-      "production": [
-        {
-          "kind": "guaranteed",
-          "motivated": true,
-          "rewards": [
-            {
-              "type": "item",
-              "id": "fragment_fragments_of_finish_goods_production",
-              "name": {
-                "fr": "Fragments of Finish Goods Production",
-                "en": "Fragments of Finish Goods Production"
-              },
-              "amount": 3,
-              "icon": "https://foeen.innogamescdn.com/assets/shared/icons/icon_fragment-5b82798da.png"
-            }
-          ]
-        },
-        {
-          "kind": "random",
-          "options": [
-            {
-              "chance": 88,
-              "rewards": [
-                {
-                  "type": "stat",
-                  "stat": "goods",
-                  "amount": 5
-                }
-              ]
-            },
-            {
-              "chance": 11,
-              "rewards": [
-                {
-                  "type": "stat",
-                  "stat": "goods",
-                  "amount": 50
-                }
-              ]
-            },
-            {
-              "chance": 1,
-              "rewards": [
-                {
-                  "type": "stat",
-                  "stat": "goods",
-                  "amount": 500
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
     "FutureEra": {
       "passive": {
         "atk_army_att_gbg": 7,

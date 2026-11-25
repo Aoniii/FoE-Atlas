@@ -17,17 +17,6 @@
   },
   "boosts": [
     {
-      "icon": "https://foeen.innogamescdn.com/assets/shared/icons/icon_great_building_bonus_goods-ecf3d9439.png",
-      "name": {
-        "fr": "Production de ressources",
-        "en": "Good production"
-      },
-      "text": {
-        "fr": "Produit des ressources aléatoires de l'âge du joueur toutes les 24 heures. À partir de l'Ère Moderne, produit deux fois plus de ressources non raffinées.",
-        "en": "Produces random goods from the players age every 24 hours. From Modern Era onwards produces twice as many unrefined goods instead."
-      }
-    },
-    {
       "icon": "https://foeen.innogamescdn.com/assets/shared/icons/icon_great_building_bonus_plunder_and_pillage-b57d09b6c.png",
       "name": {
         "fr": "Pillage et saccage",
@@ -37,664 +26,1635 @@
         "fr": "Ajoute une chance de doubler les richesses pillées.",
         "en": "Adds a chance of doubling plundered resources."
       }
+    },
+    {
+      "icon": "https://foeen.innogamescdn.com/assets/shared/icons/icon_great_building_bonus_goods-ecf3d9439.png",
+      "name": {
+        "fr": "Production de ressources",
+        "en": "Good production"
+      },
+      "text": {
+        "fr": "Produit des ressources aléatoires en fonction de l'âge du joueur toutes les 24 heures.",
+        "en": "Produces random Goods from the players age every 24 hours."
+      }
     }
   ],
   "levels": {
     "columns": [
-      {
-        "icon": "https://foeen.innogamescdn.com/assets/shared/icons/icon_great_building_bonus_goods-ecf3d9439.png",
-        "label": {
-          "fr": "Production de ressources",
-          "en": "Good production"
-        }
-      },
       {
         "icon": "https://foeen.innogamescdn.com/assets/shared/icons/icon_great_building_bonus_plunder_and_pillage-b57d09b6c.png",
         "label": {
           "fr": "Pillage et saccage",
           "en": "Plunder and Pillage"
         }
+      },
+      {
+        "icon": "https://foeen.innogamescdn.com/assets/shared/icons/icon_great_building_bonus_goods-ecf3d9439.png",
+        "label": {
+          "fr": "Production de ressources",
+          "en": "Good production"
+        }
       }
     ],
     "rows": [
       {
         "level": 1,
-        "cost": 80,
+        "cost": 100,
         "values": [
-          "10",
-          "12%"
+          "14%",
+          "37"
         ]
       },
       {
         "level": 2,
-        "cost": 130,
+        "cost": 200,
         "values": [
-          "12",
-          "13%"
+          "14%",
+          "40"
         ]
       },
       {
         "level": 3,
-        "cost": 240,
+        "cost": 300,
         "values": [
-          "14",
-          "14.25%"
+          "15%",
+          "43"
         ]
       },
       {
         "level": 4,
-        "cost": 350,
+        "cost": 400,
         "values": [
-          "15",
-          "15.4%"
+          "15%",
+          "47"
         ]
       },
       {
         "level": 5,
-        "cost": 470,
+        "cost": 500,
         "values": [
-          "17",
-          "16.6%"
+          "15%",
+          "51"
         ]
       },
       {
         "level": 6,
-        "cost": 610,
+        "cost": 600,
         "values": [
-          "19",
-          "17.8%"
+          "16%",
+          "55"
         ]
       },
       {
         "level": 7,
-        "cost": 740,
+        "cost": 700,
         "values": [
-          "21",
-          "19%"
+          "16%",
+          "59"
         ]
       },
       {
         "level": 8,
-        "cost": 880,
+        "cost": 800,
         "values": [
-          "22",
-          "20.25%"
+          "16%",
+          "63"
         ]
       },
       {
         "level": 9,
-        "cost": 1020,
+        "cost": 900,
         "values": [
-          "24",
-          "21.5%"
+          "17%",
+          "68"
         ]
       },
       {
         "level": 10,
-        "cost": 1160,
+        "cost": 1000,
         "values": [
-          "26",
-          "22.75%"
+          "17%",
+          "72"
         ]
       },
       {
         "level": 11,
-        "cost": 1189,
+        "cost": 1048,
         "values": [
-          "27",
-          "23.86%"
+          "18%",
+          "76"
         ]
       },
       {
         "level": 12,
-        "cost": 1219,
+        "cost": 1096,
         "values": [
-          "28",
-          "24.24%"
+          "18%",
+          "81"
         ]
       },
       {
         "level": 13,
-        "cost": 1250,
+        "cost": 1144,
         "values": [
-          "29",
-          "24.62%"
+          "18%",
+          "85"
         ]
       },
       {
         "level": 14,
-        "cost": 1281,
+        "cost": 1192,
         "values": [
-          "30",
-          "25%"
+          "19%",
+          "89"
         ]
       },
       {
         "level": 15,
-        "cost": 1313,
+        "cost": 1240,
         "values": [
-          "31",
-          "25.38%"
+          "19%",
+          "94"
         ]
       },
       {
         "level": 16,
-        "cost": 1346,
+        "cost": 1288,
         "values": [
-          "32",
-          "25.76%"
+          "20%",
+          "98"
         ]
       },
       {
         "level": 17,
-        "cost": 1379,
+        "cost": 1336,
         "values": [
-          "33",
-          "26.14%"
+          "20%",
+          "103"
         ]
       },
       {
         "level": 18,
-        "cost": 1414,
+        "cost": 1384,
         "values": [
-          "34",
-          "26.51%"
+          "20%",
+          "107"
         ]
       },
       {
         "level": 19,
-        "cost": 1449,
+        "cost": 1432,
         "values": [
-          "35",
-          "26.89%"
+          "21%",
+          "112"
         ]
       },
       {
         "level": 20,
-        "cost": 1485,
+        "cost": 1480,
         "values": [
-          "36",
-          "27.27%"
+          "21%",
+          "116"
         ]
       },
       {
         "level": 21,
-        "cost": 1523,
+        "cost": 1528,
         "values": [
-          "37",
-          "27.64%"
+          "22%",
+          "120"
         ]
       },
       {
         "level": 22,
-        "cost": 1561,
+        "cost": 1576,
         "values": [
-          "38",
-          "28.02%"
+          "22%",
+          "125"
         ]
       },
       {
         "level": 23,
-        "cost": 1600,
+        "cost": 1624,
         "values": [
-          "39",
-          "28.39%"
+          "22%",
+          "129"
         ]
       },
       {
         "level": 24,
-        "cost": 1640,
+        "cost": 1672,
         "values": [
-          "40",
-          "28.76%"
+          "23%",
+          "133"
         ]
       },
       {
         "level": 25,
-        "cost": 1681,
+        "cost": 1720,
         "values": [
-          "41",
-          "29.13%"
+          "23%",
+          "138"
         ]
       },
       {
         "level": 26,
-        "cost": 1723,
+        "cost": 1768,
         "values": [
-          "42",
-          "29.5%"
+          "24%",
+          "142"
         ]
       },
       {
         "level": 27,
-        "cost": 1766,
+        "cost": 1816,
         "values": [
-          "43",
-          "29.86%"
+          "24%",
+          "146"
         ]
       },
       {
         "level": 28,
-        "cost": 1810,
+        "cost": 1864,
         "values": [
-          "44",
-          "30.22%"
+          "24%",
+          "150"
         ]
       },
       {
         "level": 29,
-        "cost": 1855,
+        "cost": 1912,
         "values": [
-          "45",
-          "30.59%"
+          "25%",
+          "155"
         ]
       },
       {
         "level": 30,
-        "cost": 1901,
+        "cost": 1960,
         "values": [
-          "46",
-          "30.94%"
+          "25%",
+          "159"
         ]
       },
       {
         "level": 31,
-        "cost": 1949,
+        "cost": 2008,
         "values": [
-          "47",
-          "31.3%"
+          "26%",
+          "163"
         ]
       },
       {
         "level": 32,
-        "cost": 1998,
+        "cost": 2056,
         "values": [
-          "48",
-          "31.65%"
+          "26%",
+          "167"
         ]
       },
       {
         "level": 33,
-        "cost": 2047,
+        "cost": 2104,
         "values": [
-          "49",
-          "32%"
+          "26%",
+          "171"
         ]
       },
       {
         "level": 34,
-        "cost": 2099,
+        "cost": 2152,
         "values": [
-          "50",
-          "32.35%"
+          "27%",
+          "175"
         ]
       },
       {
         "level": 35,
-        "cost": 2151,
+        "cost": 2200,
         "values": [
-          "51",
-          "32.7%"
+          "27%",
+          "179"
         ]
       },
       {
         "level": 36,
-        "cost": 2205,
+        "cost": 2248,
         "values": [
-          "52",
-          "33.04%"
+          "27%",
+          "183"
         ]
       },
       {
         "level": 37,
-        "cost": 2260,
+        "cost": 2296,
         "values": [
-          "53",
-          "33.38%"
+          "28%",
+          "187"
         ]
       },
       {
         "level": 38,
-        "cost": 2316,
+        "cost": 2344,
         "values": [
-          "54",
-          "33.71%"
+          "28%",
+          "191"
         ]
       },
       {
         "level": 39,
-        "cost": 2374,
+        "cost": 2392,
         "values": [
-          "55",
-          "34.04%"
+          "28%",
+          "195"
         ]
       },
       {
         "level": 40,
-        "cost": 2434,
+        "cost": 2440,
         "values": [
-          "56",
-          "34.37%"
+          "29%",
+          "198"
         ]
       },
       {
         "level": 41,
-        "cost": 2495,
+        "cost": 2517,
         "values": [
-          "57",
-          "34.69%"
+          "29%",
+          "202"
         ]
       },
       {
         "level": 42,
-        "cost": 2557,
+        "cost": 2594,
         "values": [
-          "58",
-          "35.01%"
+          "29%",
+          "206"
         ]
       },
       {
         "level": 43,
-        "cost": 2621,
+        "cost": 2671,
         "values": [
-          "59",
-          "35.33%"
+          "30%",
+          "210"
         ]
       },
       {
         "level": 44,
-        "cost": 2686,
+        "cost": 2748,
         "values": [
-          "60",
-          "35.64%"
+          "30%",
+          "213"
         ]
       },
       {
         "level": 45,
-        "cost": 2753,
+        "cost": 2825,
         "values": [
-          "61",
-          "35.95%"
+          "31%",
+          "217"
         ]
       },
       {
         "level": 46,
-        "cost": 2822,
+        "cost": 2902,
         "values": [
-          "62",
-          "36.25%"
+          "31%",
+          "220"
         ]
       },
       {
         "level": 47,
-        "cost": 2893,
+        "cost": 2979,
         "values": [
-          "63",
-          "36.55%"
+          "31%",
+          "224"
         ]
       },
       {
         "level": 48,
-        "cost": 2965,
+        "cost": 3056,
         "values": [
-          "64",
-          "36.85%"
+          "31%",
+          "227"
         ]
       },
       {
         "level": 49,
-        "cost": 3039,
+        "cost": 3133,
         "values": [
-          "65",
-          "37.14%"
+          "32%",
+          "231"
         ]
       },
       {
         "level": 50,
-        "cost": 3115,
+        "cost": 3210,
         "values": [
-          "66",
-          "37.43%"
+          "32%",
+          "234"
         ]
       },
       {
         "level": 51,
-        "cost": 3193,
+        "cost": 3287,
         "values": [
-          "67",
-          "37.71%"
+          "32%",
+          "238"
         ]
       },
       {
         "level": 52,
-        "cost": 3273,
+        "cost": 3364,
         "values": [
-          "68",
-          "37.99%"
+          "33%",
+          "241"
         ]
       },
       {
         "level": 53,
-        "cost": 3355,
+        "cost": 3441,
         "values": [
-          "69",
-          "38.26%"
+          "33%",
+          "244"
         ]
       },
       {
         "level": 54,
-        "cost": 3439,
+        "cost": 3518,
         "values": [
-          "70",
-          "38.53%"
+          "33%",
+          "247"
         ]
       },
       {
         "level": 55,
-        "cost": 3524,
+        "cost": 3595,
         "values": [
-          "71",
-          "38.8%"
+          "34%",
+          "251"
         ]
       },
       {
         "level": 56,
-        "cost": 3613,
+        "cost": 3672,
         "values": [
-          "72",
-          "39.06%"
+          "34%",
+          "254"
         ]
       },
       {
         "level": 57,
-        "cost": 3703,
+        "cost": 3749,
         "values": [
-          "73",
-          "39.32%"
+          "34%",
+          "257"
         ]
       },
       {
         "level": 58,
-        "cost": 3795,
+        "cost": 3826,
         "values": [
-          "74",
-          "39.57%"
+          "34%",
+          "260"
         ]
       },
       {
         "level": 59,
-        "cost": 3890,
+        "cost": 3903,
         "values": [
-          "75",
-          "39.82%"
+          "35%",
+          "263"
         ]
       },
       {
         "level": 60,
-        "cost": 3988,
+        "cost": 3980,
         "values": [
-          "76",
-          "40.06%"
+          "35%",
+          "266"
         ]
       },
       {
         "level": 61,
-        "cost": 4087,
+        "cost": 4057,
         "values": [
-          "77",
-          "40.3%"
+          "35%",
+          "269"
         ]
       },
       {
         "level": 62,
-        "cost": 4189,
+        "cost": 4134,
         "values": [
-          "78",
-          "40.53%"
+          "36%",
+          "272"
         ]
       },
       {
         "level": 63,
-        "cost": 4294,
+        "cost": 4211,
         "values": [
-          "79",
-          "40.77%"
+          "36%",
+          "275"
         ]
       },
       {
         "level": 64,
-        "cost": 4401,
+        "cost": 4288,
         "values": [
-          "80",
-          "40.99%"
+          "36%",
+          "277"
         ]
       },
       {
         "level": 65,
-        "cost": 4511,
+        "cost": 4365,
         "values": [
-          "81",
-          "41.21%"
+          "36%",
+          "280"
         ]
       },
       {
         "level": 66,
-        "cost": 4624,
+        "cost": 4442,
         "values": [
-          "82",
-          "41.43%"
+          "37%",
+          "283"
         ]
       },
       {
         "level": 67,
-        "cost": 4740,
+        "cost": 4519,
         "values": [
-          "83",
-          "41.64%"
+          "37%",
+          "286"
         ]
       },
       {
         "level": 68,
-        "cost": 4858,
+        "cost": 4596,
         "values": [
-          "84",
-          "41.85%"
+          "37%",
+          "288"
         ]
       },
       {
         "level": 69,
-        "cost": 4980,
+        "cost": 4673,
         "values": [
-          "85",
-          "42.06%"
+          "37%",
+          "291"
         ]
       },
       {
         "level": 70,
-        "cost": 5104,
+        "cost": 4750,
         "values": [
-          "86",
-          "42.26%"
+          "38%",
+          "294"
         ]
       },
       {
         "level": 71,
-        "cost": 5232,
+        "cost": 4938,
         "values": [
-          "87",
-          "42.45%"
+          "38%",
+          "296"
         ]
       },
       {
         "level": 72,
-        "cost": 5363,
+        "cost": 5126,
         "values": [
-          "88",
-          "42.65%"
+          "38%",
+          "299"
         ]
       },
       {
         "level": 73,
-        "cost": 5497,
+        "cost": 5314,
         "values": [
-          "89",
-          "42.83%"
+          "38%",
+          "301"
         ]
       },
       {
         "level": 74,
-        "cost": 5634,
+        "cost": 5502,
         "values": [
-          "90",
-          "43.02%"
+          "38%",
+          "304"
         ]
       },
       {
         "level": 75,
-        "cost": 5775,
+        "cost": 5690,
         "values": [
-          "91",
-          "43.2%"
+          "39%",
+          "306"
         ]
       },
       {
         "level": 76,
-        "cost": 5919,
+        "cost": 5878,
         "values": [
-          "92",
-          "43.37%"
+          "39%",
+          "308"
         ]
       },
       {
         "level": 77,
-        "cost": 6067,
+        "cost": 6066,
         "values": [
-          "93",
-          "43.55%"
+          "39%",
+          "311"
         ]
       },
       {
         "level": 78,
-        "cost": 6219,
+        "cost": 6254,
         "values": [
-          "94",
-          "43.71%"
+          "39%",
+          "313"
         ]
       },
       {
         "level": 79,
-        "cost": 6374,
+        "cost": 6442,
         "values": [
-          "95",
-          "43.88%"
+          "40%",
+          "315"
         ]
       },
       {
         "level": 80,
-        "cost": 6534,
+        "cost": 6630,
         "values": [
-          "96",
-          "44.04%"
+          "40%",
+          "318"
+        ]
+      },
+      {
+        "level": 81,
+        "cost": 6818,
+        "values": [
+          "40%",
+          "320"
+        ]
+      },
+      {
+        "level": 82,
+        "cost": 7006,
+        "values": [
+          "40%",
+          "322"
+        ]
+      },
+      {
+        "level": 83,
+        "cost": 7194,
+        "values": [
+          "40%",
+          "324"
+        ]
+      },
+      {
+        "level": 84,
+        "cost": 7382,
+        "values": [
+          "41%",
+          "326"
+        ]
+      },
+      {
+        "level": 85,
+        "cost": 7570,
+        "values": [
+          "41%",
+          "328"
+        ]
+      },
+      {
+        "level": 86,
+        "cost": 7758,
+        "values": [
+          "41%",
+          "330"
+        ]
+      },
+      {
+        "level": 87,
+        "cost": 7946,
+        "values": [
+          "41%",
+          "332"
+        ]
+      },
+      {
+        "level": 88,
+        "cost": 8134,
+        "values": [
+          "41%",
+          "334"
+        ]
+      },
+      {
+        "level": 89,
+        "cost": 8322,
+        "values": [
+          "42%",
+          "336"
+        ]
+      },
+      {
+        "level": 90,
+        "cost": 8510,
+        "values": [
+          "42%",
+          "338"
+        ]
+      },
+      {
+        "level": 91,
+        "cost": 8698,
+        "values": [
+          "42%",
+          "340"
+        ]
+      },
+      {
+        "level": 92,
+        "cost": 8886,
+        "values": [
+          "42%",
+          "342"
+        ]
+      },
+      {
+        "level": 93,
+        "cost": 9074,
+        "values": [
+          "42%",
+          "344"
+        ]
+      },
+      {
+        "level": 94,
+        "cost": 9262,
+        "values": [
+          "42%",
+          "346"
+        ]
+      },
+      {
+        "level": 95,
+        "cost": 9450,
+        "values": [
+          "43%",
+          "348"
+        ]
+      },
+      {
+        "level": 96,
+        "cost": 9638,
+        "values": [
+          "43%",
+          "349"
+        ]
+      },
+      {
+        "level": 97,
+        "cost": 9826,
+        "values": [
+          "43%",
+          "351"
+        ]
+      },
+      {
+        "level": 98,
+        "cost": 10014,
+        "values": [
+          "43%",
+          "353"
+        ]
+      },
+      {
+        "level": 99,
+        "cost": 10202,
+        "values": [
+          "43%",
+          "354"
+        ]
+      },
+      {
+        "level": 100,
+        "cost": 10390,
+        "values": [
+          "43%",
+          "356"
+        ]
+      },
+      {
+        "level": 101,
+        "cost": 10910,
+        "values": [
+          "43%",
+          "358"
+        ]
+      },
+      {
+        "level": 102,
+        "cost": 12140,
+        "values": [
+          "44%",
+          "359"
+        ]
+      },
+      {
+        "level": 103,
+        "cost": 13370,
+        "values": [
+          "44%",
+          "361"
+        ]
+      },
+      {
+        "level": 104,
+        "cost": 14600,
+        "values": [
+          "44%",
+          "362"
+        ]
+      },
+      {
+        "level": 105,
+        "cost": 15830,
+        "values": [
+          "44%",
+          "364"
+        ]
+      },
+      {
+        "level": 106,
+        "cost": 17060,
+        "values": [
+          "44%",
+          "365"
+        ]
+      },
+      {
+        "level": 107,
+        "cost": 18290,
+        "values": [
+          "44%",
+          "367"
+        ]
+      },
+      {
+        "level": 108,
+        "cost": 19520,
+        "values": [
+          "44%",
+          "368"
+        ]
+      },
+      {
+        "level": 109,
+        "cost": 20750,
+        "values": [
+          "45%",
+          "370"
+        ]
+      },
+      {
+        "level": 110,
+        "cost": 21980,
+        "values": [
+          "45%",
+          "371"
+        ]
+      },
+      {
+        "level": 111,
+        "cost": 23210,
+        "values": [
+          "45%",
+          "372"
+        ]
+      },
+      {
+        "level": 112,
+        "cost": 24440,
+        "values": [
+          "45%",
+          "374"
+        ]
+      },
+      {
+        "level": 113,
+        "cost": 25670,
+        "values": [
+          "45%",
+          "375"
+        ]
+      },
+      {
+        "level": 114,
+        "cost": 26900,
+        "values": [
+          "45%",
+          "376"
+        ]
+      },
+      {
+        "level": 115,
+        "cost": 28130,
+        "values": [
+          "45%",
+          "378"
+        ]
+      },
+      {
+        "level": 116,
+        "cost": 29360,
+        "values": [
+          "45%",
+          "379"
+        ]
+      },
+      {
+        "level": 117,
+        "cost": 30590,
+        "values": [
+          "46%",
+          "380"
+        ]
+      },
+      {
+        "level": 118,
+        "cost": 31820,
+        "values": [
+          "46%",
+          "381"
+        ]
+      },
+      {
+        "level": 119,
+        "cost": 33050,
+        "values": [
+          "46%",
+          "382"
+        ]
+      },
+      {
+        "level": 120,
+        "cost": 34280,
+        "values": [
+          "46%",
+          "384"
+        ]
+      },
+      {
+        "level": 121,
+        "cost": 35510,
+        "values": [
+          "46%",
+          "385"
+        ]
+      },
+      {
+        "level": 122,
+        "cost": 36740,
+        "values": [
+          "46%",
+          "386"
+        ]
+      },
+      {
+        "level": 123,
+        "cost": 37970,
+        "values": [
+          "46%",
+          "387"
+        ]
+      },
+      {
+        "level": 124,
+        "cost": 39200,
+        "values": [
+          "46%",
+          "388"
+        ]
+      },
+      {
+        "level": 125,
+        "cost": 40430,
+        "values": [
+          "46%",
+          "389"
+        ]
+      },
+      {
+        "level": 126,
+        "cost": 41660,
+        "values": [
+          "46%",
+          "390"
+        ]
+      },
+      {
+        "level": 127,
+        "cost": 42890,
+        "values": [
+          "47%",
+          "391"
+        ]
+      },
+      {
+        "level": 128,
+        "cost": 44120,
+        "values": [
+          "47%",
+          "392"
+        ]
+      },
+      {
+        "level": 129,
+        "cost": 45350,
+        "values": [
+          "47%",
+          "393"
+        ]
+      },
+      {
+        "level": 130,
+        "cost": 46580,
+        "values": [
+          "47%",
+          "394"
+        ]
+      },
+      {
+        "level": 131,
+        "cost": 47810,
+        "values": [
+          "47%",
+          "395"
+        ]
+      },
+      {
+        "level": 132,
+        "cost": 49040,
+        "values": [
+          "47%",
+          "396"
+        ]
+      },
+      {
+        "level": 133,
+        "cost": 50270,
+        "values": [
+          "47%",
+          "397"
+        ]
+      },
+      {
+        "level": 134,
+        "cost": 51500,
+        "values": [
+          "47%",
+          "398"
+        ]
+      },
+      {
+        "level": 135,
+        "cost": 52730,
+        "values": [
+          "47%",
+          "399"
+        ]
+      },
+      {
+        "level": 136,
+        "cost": 53960,
+        "values": [
+          "47%",
+          "400"
+        ]
+      },
+      {
+        "level": 137,
+        "cost": 55190,
+        "values": [
+          "47%",
+          "401"
+        ]
+      },
+      {
+        "level": 138,
+        "cost": 56420,
+        "values": [
+          "47%",
+          "401"
+        ]
+      },
+      {
+        "level": 139,
+        "cost": 57650,
+        "values": [
+          "48%",
+          "402"
+        ]
+      },
+      {
+        "level": 140,
+        "cost": 58880,
+        "values": [
+          "48%",
+          "403"
+        ]
+      },
+      {
+        "level": 141,
+        "cost": 60110,
+        "values": [
+          "48%",
+          "404"
+        ]
+      },
+      {
+        "level": 142,
+        "cost": 61340,
+        "values": [
+          "48%",
+          "405"
+        ]
+      },
+      {
+        "level": 143,
+        "cost": 62570,
+        "values": [
+          "48%",
+          "405"
+        ]
+      },
+      {
+        "level": 144,
+        "cost": 63800,
+        "values": [
+          "48%",
+          "406"
+        ]
+      },
+      {
+        "level": 145,
+        "cost": 65030,
+        "values": [
+          "48%",
+          "407"
+        ]
+      },
+      {
+        "level": 146,
+        "cost": 66260,
+        "values": [
+          "48%",
+          "408"
+        ]
+      },
+      {
+        "level": 147,
+        "cost": 67490,
+        "values": [
+          "48%",
+          "408"
+        ]
+      },
+      {
+        "level": 148,
+        "cost": 68720,
+        "values": [
+          "48%",
+          "409"
+        ]
+      },
+      {
+        "level": 149,
+        "cost": 69950,
+        "values": [
+          "48%",
+          "410"
+        ]
+      },
+      {
+        "level": 150,
+        "cost": 71180,
+        "values": [
+          "48%",
+          "410"
+        ]
+      },
+      {
+        "level": 151,
+        "cost": 72410,
+        "values": [
+          "48%",
+          "411"
+        ]
+      },
+      {
+        "level": 152,
+        "cost": 73640,
+        "values": [
+          "48%",
+          "412"
+        ]
+      },
+      {
+        "level": 153,
+        "cost": 74870,
+        "values": [
+          "49%",
+          "412"
+        ]
+      },
+      {
+        "level": 154,
+        "cost": 76100,
+        "values": [
+          "49%",
+          "413"
+        ]
+      },
+      {
+        "level": 155,
+        "cost": 77330,
+        "values": [
+          "49%",
+          "414"
+        ]
+      },
+      {
+        "level": 156,
+        "cost": 78560,
+        "values": [
+          "49%",
+          "414"
+        ]
+      },
+      {
+        "level": 157,
+        "cost": 79790,
+        "values": [
+          "49%",
+          "415"
+        ]
+      },
+      {
+        "level": 158,
+        "cost": 81020,
+        "values": [
+          "49%",
+          "415"
+        ]
+      },
+      {
+        "level": 159,
+        "cost": 82250,
+        "values": [
+          "49%",
+          "416"
+        ]
+      },
+      {
+        "level": 160,
+        "cost": 83480,
+        "values": [
+          "49%",
+          "417"
+        ]
+      },
+      {
+        "level": 161,
+        "cost": 84710,
+        "values": [
+          "49%",
+          "417"
+        ]
+      },
+      {
+        "level": 162,
+        "cost": 85940,
+        "values": [
+          "49%",
+          "418"
+        ]
+      },
+      {
+        "level": 163,
+        "cost": 87170,
+        "values": [
+          "49%",
+          "418"
+        ]
+      },
+      {
+        "level": 164,
+        "cost": 88400,
+        "values": [
+          "49%",
+          "419"
+        ]
+      },
+      {
+        "level": 165,
+        "cost": 89630,
+        "values": [
+          "49%",
+          "419"
+        ]
+      },
+      {
+        "level": 166,
+        "cost": 90860,
+        "values": [
+          "49%",
+          "420"
+        ]
+      },
+      {
+        "level": 167,
+        "cost": 92090,
+        "values": [
+          "49%",
+          "420"
+        ]
+      },
+      {
+        "level": 168,
+        "cost": 93320,
+        "values": [
+          "49%",
+          "421"
+        ]
+      },
+      {
+        "level": 169,
+        "cost": 94550,
+        "values": [
+          "49%",
+          "421"
+        ]
+      },
+      {
+        "level": 170,
+        "cost": 95780,
+        "values": [
+          "49%",
+          "422"
+        ]
+      },
+      {
+        "level": 171,
+        "cost": 97010,
+        "values": [
+          "49%",
+          "422"
+        ]
+      },
+      {
+        "level": 172,
+        "cost": 98240,
+        "values": [
+          "49%",
+          "422"
+        ]
+      },
+      {
+        "level": 173,
+        "cost": 99470,
+        "values": [
+          "49%",
+          "423"
+        ]
+      },
+      {
+        "level": 174,
+        "cost": 100700,
+        "values": [
+          "50%",
+          "423"
+        ]
+      },
+      {
+        "level": 175,
+        "cost": 101930,
+        "values": [
+          "50%",
+          "424"
+        ]
+      },
+      {
+        "level": 176,
+        "cost": 103160,
+        "values": [
+          "50%",
+          "424"
+        ]
+      },
+      {
+        "level": 177,
+        "cost": 104390,
+        "values": [
+          "50%",
+          "425"
+        ]
+      },
+      {
+        "level": 178,
+        "cost": 105620,
+        "values": [
+          "50%",
+          "425"
+        ]
+      },
+      {
+        "level": 179,
+        "cost": 106850,
+        "values": [
+          "50%",
+          "425"
+        ]
+      },
+      {
+        "level": 180,
+        "cost": 108080,
+        "values": [
+          "50%",
+          "426"
+        ]
+      },
+      {
+        "level": 181,
+        "cost": 109310,
+        "values": [
+          "50%",
+          "426"
+        ]
+      },
+      {
+        "level": 182,
+        "cost": 110540,
+        "values": [
+          "50%",
+          "427"
+        ]
+      },
+      {
+        "level": 183,
+        "cost": 111770,
+        "values": [
+          "50%",
+          "427"
+        ]
+      },
+      {
+        "level": 184,
+        "cost": 113000,
+        "values": [
+          "50%",
+          "427"
+        ]
+      },
+      {
+        "level": 185,
+        "cost": 114230,
+        "values": [
+          "50%",
+          "428"
+        ]
+      },
+      {
+        "level": 186,
+        "cost": 115460,
+        "values": [
+          "50%",
+          "428"
+        ]
+      },
+      {
+        "level": 187,
+        "cost": 116690,
+        "values": [
+          "50%",
+          "428"
+        ]
+      },
+      {
+        "level": 188,
+        "cost": 117920,
+        "values": [
+          "50%",
+          "429"
+        ]
+      },
+      {
+        "level": 189,
+        "cost": 119150,
+        "values": [
+          "50%",
+          "429"
+        ]
+      },
+      {
+        "level": 190,
+        "cost": 120380,
+        "values": [
+          "50%",
+          "429"
+        ]
+      },
+      {
+        "level": 191,
+        "cost": 121610,
+        "values": [
+          "50%",
+          "430"
+        ]
+      },
+      {
+        "level": 192,
+        "cost": 122840,
+        "values": [
+          "50%",
+          "430"
+        ]
+      },
+      {
+        "level": 193,
+        "cost": 124070,
+        "values": [
+          "50%",
+          "430"
+        ]
+      },
+      {
+        "level": 194,
+        "cost": 125300,
+        "values": [
+          "50%",
+          "430"
+        ]
+      },
+      {
+        "level": 195,
+        "cost": 126530,
+        "values": [
+          "50%",
+          "431"
+        ]
+      },
+      {
+        "level": 196,
+        "cost": 127760,
+        "values": [
+          "50%",
+          "431"
+        ]
+      },
+      {
+        "level": 197,
+        "cost": 128990,
+        "values": [
+          "50%",
+          "431"
+        ]
+      },
+      {
+        "level": 198,
+        "cost": 130220,
+        "values": [
+          "50%",
+          "431"
+        ]
+      },
+      {
+        "level": 199,
+        "cost": 131450,
+        "values": [
+          "50%",
+          "432"
+        ]
+      },
+      {
+        "level": 200,
+        "cost": 132680,
+        "values": [
+          "50%",
+          "432"
         ]
       }
     ]

@@ -1,0 +1,794 @@
+{
+  "id": "air_corps_hangar_lv_2",
+  "name": {
+    "fr": "Hangar du corps aérien - Niv. 2",
+    "en": "Air Corps Hangar - Lv. 2"
+  },
+  "type": "special",
+  "image": "https://foeen.innogamescdn.com/assets/city/buildings/W_SS_MultiAge_GBG27A2-466f98109.png",
+  "event": "gbg",
+  "eventYear": 2027,
+  "chain": {
+    "id": "air_corps_hangar",
+    "level": 2
+  },
+  "size": {
+    "w": 5,
+    "h": 4
+  },
+  "road": "none",
+  "reliability": "official",
+  "sourceUrl": "https://en.wiki.forgeofempires.com/index.php?title=Air_Corps_Hangar_-_Lv._2",
+  "ages": {
+    "BronzeAge": {
+      "passive": {
+        "atk_army_att_classic": 184,
+        "def_army_att_classic": 208,
+        "def_army_def_classic": 208,
+        "atk_army_def_classic": 66,
+        "atk_army_att_ge": 91,
+        "atk_army_def_ge": 91,
+        "def_army_att_ge": 91,
+        "def_army_def_ge": 91
+      },
+      "production": [
+        {
+          "kind": "guaranteed",
+          "motivated": true,
+          "rewards": [
+            {
+              "type": "stat",
+              "stat": "fp",
+              "amount": 8
+            },
+            {
+              "type": "stat",
+              "stat": "goods_prev",
+              "amount": 30
+            },
+            {
+              "type": "stat",
+              "stat": "guild_goods",
+              "amount": 709
+            }
+          ]
+        }
+      ]
+    },
+    "IronAge": {
+      "passive": {
+        "atk_army_att_classic": 211,
+        "def_army_att_classic": 227,
+        "def_army_def_classic": 227,
+        "atk_army_def_classic": 70,
+        "atk_army_att_ge": 95,
+        "atk_army_def_ge": 95,
+        "def_army_att_ge": 95,
+        "def_army_def_ge": 95
+      },
+      "production": [
+        {
+          "kind": "guaranteed",
+          "motivated": true,
+          "rewards": [
+            {
+              "type": "stat",
+              "stat": "fp",
+              "amount": 9
+            },
+            {
+              "type": "stat",
+              "stat": "goods_prev",
+              "amount": 32
+            },
+            {
+              "type": "stat",
+              "stat": "guild_goods",
+              "amount": 754
+            }
+          ]
+        }
+      ]
+    },
+    "EarlyMiddleAge": {
+      "passive": {
+        "atk_army_att_classic": 238,
+        "def_army_att_classic": 246,
+        "def_army_def_classic": 246,
+        "atk_army_def_classic": 74,
+        "atk_army_att_ge": 99,
+        "atk_army_def_ge": 99,
+        "def_army_att_ge": 99,
+        "def_army_def_ge": 99
+      },
+      "production": [
+        {
+          "kind": "guaranteed",
+          "motivated": true,
+          "rewards": [
+            {
+              "type": "stat",
+              "stat": "fp",
+              "amount": 10
+            },
+            {
+              "type": "stat",
+              "stat": "goods_prev",
+              "amount": 34
+            },
+            {
+              "type": "stat",
+              "stat": "guild_goods",
+              "amount": 799
+            }
+          ]
+        }
+      ]
+    },
+    "HighMiddleAge": {
+      "passive": {
+        "atk_army_att_classic": 265,
+        "def_army_att_classic": 265,
+        "def_army_def_classic": 265,
+        "atk_army_def_classic": 78,
+        "atk_army_att_ge": 103,
+        "atk_army_def_ge": 103,
+        "def_army_att_ge": 103,
+        "def_army_def_ge": 103
+      },
+      "production": [
+        {
+          "kind": "guaranteed",
+          "motivated": true,
+          "rewards": [
+            {
+              "type": "stat",
+              "stat": "fp",
+              "amount": 11
+            },
+            {
+              "type": "stat",
+              "stat": "goods_prev",
+              "amount": 36
+            },
+            {
+              "type": "stat",
+              "stat": "guild_goods",
+              "amount": 844
+            }
+          ]
+        }
+      ]
+    },
+    "LateMiddleAge": {
+      "passive": {
+        "atk_army_att_classic": 292,
+        "def_army_att_classic": 284,
+        "def_army_def_classic": 284,
+        "atk_army_def_classic": 82,
+        "atk_army_att_ge": 107,
+        "atk_army_def_ge": 107,
+        "def_army_att_ge": 107,
+        "def_army_def_ge": 107
+      },
+      "production": [
+        {
+          "kind": "guaranteed",
+          "motivated": true,
+          "rewards": [
+            {
+              "type": "stat",
+              "stat": "fp",
+              "amount": 12
+            },
+            {
+              "type": "stat",
+              "stat": "goods_prev",
+              "amount": 38
+            },
+            {
+              "type": "stat",
+              "stat": "guild_goods",
+              "amount": 889
+            }
+          ]
+        }
+      ]
+    },
+    "ColonialAge": {
+      "passive": {
+        "atk_army_att_classic": 319,
+        "def_army_att_classic": 303,
+        "def_army_def_classic": 303,
+        "atk_army_def_classic": 86,
+        "atk_army_att_ge": 111,
+        "atk_army_def_ge": 111,
+        "def_army_att_ge": 111,
+        "def_army_def_ge": 111
+      },
+      "production": [
+        {
+          "kind": "guaranteed",
+          "motivated": true,
+          "rewards": [
+            {
+              "type": "stat",
+              "stat": "fp",
+              "amount": 13
+            },
+            {
+              "type": "stat",
+              "stat": "goods_prev",
+              "amount": 40
+            },
+            {
+              "type": "stat",
+              "stat": "guild_goods",
+              "amount": 934
+            }
+          ]
+        }
+      ]
+    },
+    "IndustrialAge": {
+      "passive": {
+        "atk_army_att_classic": 346,
+        "def_army_att_classic": 322,
+        "def_army_def_classic": 322,
+        "atk_army_def_classic": 90,
+        "atk_army_att_ge": 115,
+        "atk_army_def_ge": 115,
+        "def_army_att_ge": 115,
+        "def_army_def_ge": 115
+      },
+      "production": [
+        {
+          "kind": "guaranteed",
+          "motivated": true,
+          "rewards": [
+            {
+              "type": "stat",
+              "stat": "fp",
+              "amount": 14
+            },
+            {
+              "type": "stat",
+              "stat": "goods_prev",
+              "amount": 42
+            },
+            {
+              "type": "stat",
+              "stat": "guild_goods",
+              "amount": 979
+            }
+          ]
+        }
+      ]
+    },
+    "ProgressiveEra": {
+      "passive": {
+        "atk_army_att_classic": 373,
+        "def_army_att_classic": 341,
+        "def_army_def_classic": 341,
+        "atk_army_def_classic": 94,
+        "atk_army_att_ge": 119,
+        "atk_army_def_ge": 119,
+        "def_army_att_ge": 119,
+        "def_army_def_ge": 119
+      },
+      "production": [
+        {
+          "kind": "guaranteed",
+          "motivated": true,
+          "rewards": [
+            {
+              "type": "stat",
+              "stat": "fp",
+              "amount": 15
+            },
+            {
+              "type": "stat",
+              "stat": "goods_prev",
+              "amount": 44
+            },
+            {
+              "type": "stat",
+              "stat": "guild_goods",
+              "amount": 1024
+            }
+          ]
+        }
+      ]
+    },
+    "ModernEra": {
+      "passive": {
+        "atk_army_att_classic": 400,
+        "def_army_att_classic": 360,
+        "def_army_def_classic": 360,
+        "atk_army_def_classic": 98,
+        "atk_army_att_ge": 123,
+        "atk_army_def_ge": 123,
+        "def_army_att_ge": 123,
+        "def_army_def_ge": 123
+      },
+      "production": [
+        {
+          "kind": "guaranteed",
+          "motivated": true,
+          "rewards": [
+            {
+              "type": "stat",
+              "stat": "fp",
+              "amount": 17
+            },
+            {
+              "type": "stat",
+              "stat": "goods_prev",
+              "amount": 46
+            },
+            {
+              "type": "stat",
+              "stat": "guild_goods",
+              "amount": 1069
+            }
+          ]
+        }
+      ]
+    },
+    "PostModernEra": {
+      "passive": {
+        "atk_army_att_classic": 427,
+        "def_army_att_classic": 379,
+        "def_army_def_classic": 379,
+        "atk_army_def_classic": 102,
+        "atk_army_att_ge": 127,
+        "atk_army_def_ge": 127,
+        "def_army_att_ge": 127,
+        "def_army_def_ge": 127
+      },
+      "production": [
+        {
+          "kind": "guaranteed",
+          "motivated": true,
+          "rewards": [
+            {
+              "type": "stat",
+              "stat": "fp",
+              "amount": 19
+            },
+            {
+              "type": "stat",
+              "stat": "goods_prev",
+              "amount": 48
+            },
+            {
+              "type": "stat",
+              "stat": "guild_goods",
+              "amount": 1114
+            }
+          ]
+        }
+      ]
+    },
+    "ContemporaryEra": {
+      "passive": {
+        "atk_army_att_classic": 454,
+        "def_army_att_classic": 398,
+        "def_army_def_classic": 398,
+        "atk_army_def_classic": 106,
+        "atk_army_att_ge": 131,
+        "atk_army_def_ge": 131,
+        "def_army_att_ge": 131,
+        "def_army_def_ge": 131
+      },
+      "production": [
+        {
+          "kind": "guaranteed",
+          "motivated": true,
+          "rewards": [
+            {
+              "type": "stat",
+              "stat": "fp",
+              "amount": 20
+            },
+            {
+              "type": "stat",
+              "stat": "goods_prev",
+              "amount": 50
+            },
+            {
+              "type": "stat",
+              "stat": "guild_goods",
+              "amount": 1159
+            }
+          ]
+        }
+      ]
+    },
+    "FutureEra": {
+      "passive": {
+        "atk_army_att_classic": 508,
+        "def_army_att_classic": 436,
+        "def_army_def_classic": 436,
+        "atk_army_def_classic": 114,
+        "atk_army_att_ge": 139,
+        "atk_army_def_ge": 139,
+        "def_army_att_ge": 139,
+        "def_army_def_ge": 139
+      },
+      "production": [
+        {
+          "kind": "guaranteed",
+          "motivated": true,
+          "rewards": [
+            {
+              "type": "stat",
+              "stat": "fp",
+              "amount": 25
+            },
+            {
+              "type": "stat",
+              "stat": "goods_prev",
+              "amount": 54
+            },
+            {
+              "type": "stat",
+              "stat": "guild_goods",
+              "amount": 1249
+            }
+          ]
+        }
+      ]
+    },
+    "ArcticFuture": {
+      "passive": {
+        "atk_army_att_classic": 535,
+        "def_army_att_classic": 455,
+        "def_army_def_classic": 455,
+        "atk_army_def_classic": 118,
+        "atk_army_att_ge": 143,
+        "atk_army_def_ge": 143,
+        "def_army_att_ge": 143,
+        "def_army_def_ge": 143
+      },
+      "production": [
+        {
+          "kind": "guaranteed",
+          "motivated": true,
+          "rewards": [
+            {
+              "type": "stat",
+              "stat": "fp",
+              "amount": 27
+            },
+            {
+              "type": "stat",
+              "stat": "goods_prev",
+              "amount": 56
+            },
+            {
+              "type": "stat",
+              "stat": "guild_goods",
+              "amount": 1294
+            }
+          ]
+        }
+      ]
+    },
+    "OceanicFuture": {
+      "passive": {
+        "atk_army_att_classic": 562,
+        "def_army_att_classic": 474,
+        "def_army_def_classic": 474,
+        "atk_army_def_classic": 122,
+        "atk_army_att_ge": 147,
+        "atk_army_def_ge": 147,
+        "def_army_att_ge": 147,
+        "def_army_def_ge": 147
+      },
+      "production": [
+        {
+          "kind": "guaranteed",
+          "motivated": true,
+          "rewards": [
+            {
+              "type": "stat",
+              "stat": "fp",
+              "amount": 30
+            },
+            {
+              "type": "stat",
+              "stat": "goods_prev",
+              "amount": 58
+            },
+            {
+              "type": "stat",
+              "stat": "guild_goods",
+              "amount": 1339
+            }
+          ]
+        }
+      ]
+    },
+    "VirtualFuture": {
+      "passive": {
+        "atk_army_att_classic": 589,
+        "def_army_att_classic": 493,
+        "def_army_def_classic": 493,
+        "atk_army_def_classic": 126,
+        "atk_army_att_ge": 151,
+        "atk_army_def_ge": 151,
+        "def_army_att_ge": 151,
+        "def_army_def_ge": 151
+      },
+      "production": [
+        {
+          "kind": "guaranteed",
+          "motivated": true,
+          "rewards": [
+            {
+              "type": "stat",
+              "stat": "fp",
+              "amount": 34
+            },
+            {
+              "type": "stat",
+              "stat": "goods_prev",
+              "amount": 60
+            },
+            {
+              "type": "stat",
+              "stat": "guild_goods",
+              "amount": 1384
+            }
+          ]
+        }
+      ]
+    },
+    "SpaceAgeMars": {
+      "passive": {
+        "atk_army_att_classic": 616,
+        "def_army_att_classic": 512,
+        "def_army_def_classic": 512,
+        "atk_army_def_classic": 130,
+        "atk_army_att_ge": 155,
+        "atk_army_def_ge": 155,
+        "def_army_att_ge": 155,
+        "def_army_def_ge": 155
+      },
+      "production": [
+        {
+          "kind": "guaranteed",
+          "motivated": true,
+          "rewards": [
+            {
+              "type": "stat",
+              "stat": "fp",
+              "amount": 38
+            },
+            {
+              "type": "stat",
+              "stat": "goods_prev",
+              "amount": 62
+            },
+            {
+              "type": "stat",
+              "stat": "guild_goods",
+              "amount": 1429
+            }
+          ]
+        }
+      ]
+    },
+    "SpaceAgeAsteroidBelt": {
+      "passive": {
+        "atk_army_att_classic": 643,
+        "def_army_att_classic": 531,
+        "def_army_def_classic": 531,
+        "atk_army_def_classic": 134,
+        "atk_army_att_ge": 159,
+        "atk_army_def_ge": 159,
+        "def_army_att_ge": 159,
+        "def_army_def_ge": 159
+      },
+      "production": [
+        {
+          "kind": "guaranteed",
+          "motivated": true,
+          "rewards": [
+            {
+              "type": "stat",
+              "stat": "fp",
+              "amount": 42
+            },
+            {
+              "type": "stat",
+              "stat": "goods_prev",
+              "amount": 64
+            },
+            {
+              "type": "stat",
+              "stat": "guild_goods",
+              "amount": 1474
+            }
+          ]
+        }
+      ]
+    },
+    "SpaceAgeVenus": {
+      "passive": {
+        "atk_army_att_classic": 670,
+        "def_army_att_classic": 550,
+        "def_army_def_classic": 550,
+        "atk_army_def_classic": 138,
+        "atk_army_att_ge": 163,
+        "atk_army_def_ge": 163,
+        "def_army_att_ge": 163,
+        "def_army_def_ge": 163
+      },
+      "production": [
+        {
+          "kind": "guaranteed",
+          "motivated": true,
+          "rewards": [
+            {
+              "type": "stat",
+              "stat": "fp",
+              "amount": 48
+            },
+            {
+              "type": "stat",
+              "stat": "goods_prev",
+              "amount": 66
+            },
+            {
+              "type": "stat",
+              "stat": "guild_goods",
+              "amount": 1519
+            }
+          ]
+        }
+      ]
+    },
+    "SpaceAgeJupiterMoon": {
+      "passive": {
+        "atk_army_att_classic": 697,
+        "def_army_att_classic": 569,
+        "def_army_def_classic": 569,
+        "atk_army_def_classic": 142,
+        "atk_army_att_ge": 167,
+        "atk_army_def_ge": 167,
+        "def_army_att_ge": 167,
+        "def_army_def_ge": 167
+      },
+      "production": [
+        {
+          "kind": "guaranteed",
+          "motivated": true,
+          "rewards": [
+            {
+              "type": "stat",
+              "stat": "fp",
+              "amount": 54
+            },
+            {
+              "type": "stat",
+              "stat": "goods_prev",
+              "amount": 68
+            },
+            {
+              "type": "stat",
+              "stat": "guild_goods",
+              "amount": 1564
+            }
+          ]
+        }
+      ]
+    },
+    "SpaceAgeTitan": {
+      "passive": {
+        "atk_army_att_classic": 724,
+        "def_army_att_classic": 588,
+        "def_army_def_classic": 588,
+        "atk_army_def_classic": 146,
+        "atk_army_att_ge": 171,
+        "atk_army_def_ge": 171,
+        "def_army_att_ge": 171,
+        "def_army_def_ge": 171
+      },
+      "production": [
+        {
+          "kind": "guaranteed",
+          "motivated": true,
+          "rewards": [
+            {
+              "type": "stat",
+              "stat": "fp",
+              "amount": 61
+            },
+            {
+              "type": "stat",
+              "stat": "goods_prev",
+              "amount": 70
+            },
+            {
+              "type": "stat",
+              "stat": "guild_goods",
+              "amount": 1609
+            }
+          ]
+        }
+      ]
+    },
+    "SpaceAgeSpaceHub": {
+      "passive": {
+        "atk_army_att_classic": 751,
+        "def_army_att_classic": 607,
+        "def_army_def_classic": 607,
+        "atk_army_def_classic": 150,
+        "atk_army_att_ge": 175,
+        "atk_army_def_ge": 175,
+        "def_army_att_ge": 175,
+        "def_army_def_ge": 175
+      },
+      "production": [
+        {
+          "kind": "guaranteed",
+          "motivated": true,
+          "rewards": [
+            {
+              "type": "stat",
+              "stat": "fp",
+              "amount": 70
+            },
+            {
+              "type": "stat",
+              "stat": "goods_prev",
+              "amount": 72
+            },
+            {
+              "type": "stat",
+              "stat": "guild_goods",
+              "amount": 1654
+            }
+          ]
+        }
+      ]
+    },
+    "StellarAgeDiscovery": {
+      "passive": {
+        "atk_army_att_classic": 778,
+        "def_army_att_classic": 626,
+        "def_army_def_classic": 626,
+        "atk_army_def_classic": 154,
+        "atk_army_att_ge": 179,
+        "atk_army_def_ge": 179,
+        "def_army_att_ge": 179,
+        "def_army_def_ge": 179
+      },
+      "production": [
+        {
+          "kind": "guaranteed",
+          "motivated": true,
+          "rewards": [
+            {
+              "type": "stat",
+              "stat": "fp",
+              "amount": 81
+            },
+            {
+              "type": "stat",
+              "stat": "goods_prev",
+              "amount": 74
+            },
+            {
+              "type": "stat",
+              "stat": "guild_goods",
+              "amount": 1699
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

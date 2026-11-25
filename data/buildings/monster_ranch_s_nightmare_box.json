@@ -643,63 +643,6 @@
         }
       ]
     },
-    "TomorrowEra": {
-      "passive": {
-        "atk_army_att_classic": 4,
-        "atk_army_def_classic": 3,
-        "def_army_def_classic": 4,
-        "population": -1604,
-        "happiness": -1960
-      },
-      "production": [
-        {
-          "kind": "guaranteed",
-          "rewards": [
-            {
-              "type": "stat",
-              "stat": "fp",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "kind": "random",
-          "motivated": true,
-          "options": [
-            {
-              "chance": 75,
-              "rewards": [
-                {
-                  "type": "item",
-                  "id": "fragment_fragment_of_store_building",
-                  "name": {
-                    "fr": "Fragment of Store Building",
-                    "en": "Fragment of Store Building"
-                  },
-                  "amount": 1,
-                  "icon": "https://foeen.innogamescdn.com/assets/shared/icons/icon_fragment-5b82798da.png"
-                }
-              ]
-            },
-            {
-              "chance": 25,
-              "rewards": [
-                {
-                  "type": "item",
-                  "id": "fragment_fragments_of_store_building",
-                  "name": {
-                    "fr": "Fragments of Store Building",
-                    "en": "Fragments of Store Building"
-                  },
-                  "amount": 5,
-                  "icon": "https://foeen.innogamescdn.com/assets/shared/icons/icon_fragment-5b82798da.png"
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
     "FutureEra": {
       "passive": {
         "atk_army_att_classic": 4,
