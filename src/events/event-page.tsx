@@ -5,7 +5,7 @@ import { localized, useI18n } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 import { formatNumber } from "@/wiki/format"
 import { rememberEventScroll, useRestoredEventScroll, type EventTab } from "./event-origin"
-import { eventDate, eventTime, eventTitle, questDay } from "./format"
+import { eventTime, eventTitle, questDay } from "./format"
 
 const route = getRouteApi("/events/$id")
 
@@ -16,16 +16,17 @@ const headClass = "border-b px-3 py-2 text-left font-medium"
 
 type Tab = "guide" | "main" | "daily" | "rival" | "prizes" | "shops" | "leagues"
 
-// One event: its quests, its rival quests (when it has some) and its prize lane
+// One event: its quests, its rival quests and its prize lane, each tab only when the event
+// has some (Forge Friday is only shops)
 export function EventPage() {
   const { t, locale } = useI18n()
   const { event } = route.useLoaderData()
   const tabs: Tab[] = [
     ...(event.guide ? (["guide"] as const) : []),
-    "main",
-    "daily",
+    ...(event.quests.main.length ? (["main"] as const) : []),
+    ...(event.quests.daily.length ? (["daily"] as const) : []),
     ...(event.quests.rival.length ? (["rival"] as const) : []),
-    "prizes",
+    ...(event.prizes.steps.length ? (["prizes"] as const) : []),
     ...(event.shops.length ? (["shops"] as const) : []),
     ...(event.leagues.length ? (["leagues"] as const) : []),
   ]
@@ -49,13 +50,6 @@ export function EventPage() {
         {event.live && (
           <p className="font-medium">
             {t.events.live.replace("{start}", eventTime(event.live.start, locale))}
-          </p>
-        )}
-        {event.beta && (
-          <p className="text-muted-foreground">
-            {t.events.beta
-              .replace("{start}", eventDate(event.beta.start, locale))
-              .replace("{end}", eventDate(event.beta.end, locale))}
           </p>
         )}
         <a
@@ -212,38 +206,50 @@ function Guide({ guide }: { guide: EventGuide }) {
   )
 }
 
-// Event shops: each offer and its price in the shop's currency
+// Event shops: each offer, its price in the shop's currency and, when capped, how many a
+// player can buy
 function Shops({ event, shops }: { event: string; shops: EventPage["shops"] }) {
   const { t, locale } = useI18n()
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      {shops.map((shop) => (
-        <section key={shop.name.en} className="flex flex-col gap-2">
-          <h2 className="font-medium">{localized(shop.name, locale)}</h2>
-          <div className="overflow-x-auto rounded-lg border">
-            <table className="w-full border-collapse text-sm">
-              <thead className="bg-muted/40 text-muted-foreground">
-                <tr>
-                  <th className={headClass}>{t.events.offer}</th>
-                  <th className={cn(headClass, "w-40 text-right")}>{t.events.price}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {shop.offers.map((offer, k) => (
-                  <tr key={k} className="last:[&>td]:border-0">
-                    <td className={cellClass}>
-                      <Prize prize={offer.item} event={event} tab="shops" />
-                    </td>
-                    <td className={cn(cellClass, "text-right whitespace-nowrap")}>
-                      {formatNumber(offer.price, locale)} {localized(offer.currency, locale)}
-                    </td>
+      {shops.map((shop) => {
+        const capped = shop.offers.some((offer) => offer.limit)
+        return (
+          <section key={shop.name.en} className="flex flex-col gap-2">
+            <h2 className="font-medium">{localized(shop.name, locale)}</h2>
+            <div className="overflow-x-auto rounded-lg border">
+              <table className="w-full border-collapse text-sm">
+                <thead className="bg-muted/40 text-muted-foreground">
+                  <tr>
+                    <th className={headClass}>{t.events.offer}</th>
+                    <th className={cn(headClass, "w-40 text-right")}>{t.events.price}</th>
+                    {capped && (
+                      <th className={cn(headClass, "w-20 text-right")}>{t.events.limit}</th>
+                    )}
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-      ))}
+                </thead>
+                <tbody>
+                  {shop.offers.map((offer, k) => (
+                    <tr key={k} className="last:[&>td]:border-0">
+                      <td className={cellClass}>
+                        <Prize prize={offer.item} event={event} tab="shops" />
+                      </td>
+                      <td className={cn(cellClass, "text-right whitespace-nowrap")}>
+                        {formatNumber(offer.price, locale)} {localized(offer.currency, locale)}
+                      </td>
+                      {capped && (
+                        <td className={cn(cellClass, "text-right text-muted-foreground")}>
+                          {offer.limit ? `×${formatNumber(offer.limit, locale)}` : "∞"}
+                        </td>
+                      )}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )
+      })}
     </div>
   )
 }

@@ -1,6 +1,6 @@
 import { Link, getRouteApi } from "@tanstack/react-router"
 import { useI18n } from "@/lib/i18n"
-import { eventDate, eventTime, eventTitle } from "./format"
+import { eventTime, eventTitle } from "./format"
 
 const route = getRouteApi("/events/")
 
@@ -30,13 +30,6 @@ export function EventsPage() {
             {event.live && (
               <span className="text-sm font-medium">
                 {t.events.live.replace("{start}", eventTime(event.live.start, locale))}
-              </span>
-            )}
-            {event.beta && (
-              <span className="text-sm text-muted-foreground">
-                {t.events.beta
-                  .replace("{start}", eventDate(event.beta.start, locale))
-                  .replace("{end}", eventDate(event.beta.end, locale))}
               </span>
             )}
           </Link>

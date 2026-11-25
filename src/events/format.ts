@@ -8,10 +8,6 @@ export function eventTitle(event: Pick<EventCard, "name" | "family" | "year">, l
   return `${eventName(event.family, locale)}${event.year ? ` ${event.year}` : ""}`
 }
 
-// "28 septembre 2026"
-export const eventDate = (iso: string, locale: Locale) =>
-  new Date(`${iso}T12:00:00`).toLocaleDateString(locale, { dateStyle: "long" })
-
 // "30 octobre 2026 à 10:30", in the player's time zone
 export const eventTime = (iso: string, locale: Locale) =>
   new Date(iso).toLocaleString(locale, { dateStyle: "long", timeStyle: "short" })

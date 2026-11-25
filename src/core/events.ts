@@ -16,6 +16,7 @@ export const EVENTS: Record<string, { fr: string; en: string }> = {
   king_arthur: { fr: "Événement Roi Arthur", en: "King Arthur Event" },
   football: { fr: "Coupe de football / Forge Bowl", en: "Soccer Cup / Forge Bowl" },
   care: { fr: "Agir pour demain", en: "Act for Tomorrow" },
+  forge_friday: { fr: "Forge Friday", en: "Forge Friday" },
   his: { fr: "Événement Viking", en: "Viking Event" },
   quantum_incursions: { fr: "Incursions quantiques", en: "Quantum Incursions" },
   gbg: { fr: "Champs de bataille de guilde", en: "Guild Battlegrounds" },

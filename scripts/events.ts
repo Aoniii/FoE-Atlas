@@ -133,8 +133,17 @@ export function parseEvent(html: string, url: string): GameEvent | undefined {
   const span = text.match(
     /begins on ([A-Z][a-z]+ \d{1,2}, \d{4})[^.]*?ending on ([A-Z][a-z]+ \d{1,2}, \d{4})/,
   )
-  const start = span && isoDate(span[1])
-  const end = span && isoDate(span[2])
+  let start = span && isoDate(span[1])
+  let end = span && isoDate(span[2])
+  // A weekend event with no dates ("Forge Friday 2026 is now live for the entire weekend"):
+  // the weekend the article was published (its first date), Friday to Sunday
+  const published = article.match(/<time[^>]*datetime="(\d{4}-\d{2}-\d{2})/)?.[1]
+  if (!span && published && /live for the (?:entire |whole )?weekend/i.test(text)) {
+    start = published
+    const sunday = new Date(`${published}T12:00:00Z`)
+    sunday.setUTCDate(sunday.getUTCDate() + 2)
+    end = sunday.toISOString().slice(0, 10)
+  }
   // "Halloween Event 2026": the family whose English name it starts with, and the year
   const family = Object.entries(EVENTS).find(([, n]) =>
     name.toLowerCase().startsWith(n.en.toLowerCase()),
@@ -165,12 +174,20 @@ export function parseEvent(html: string, url: string): GameEvent | undefined {
           event.quests.rival.push({ milestone: reward ?? "" } satisfies RivalStep)
       }
     } else if (/^Offer\b/i.test(rows[0]?.[0] ?? "")) {
-      // A shop: its offers and their price, under its title ("Clown's Counter")
-      const offers = rows.slice(1).flatMap(([item, cell]) => {
+      // A shop: its offers and their price, under its title ("Clown's Counter"). A price with
+      // no icon is in the currency of its column's header (Forge Friday's diamond offers)
+      const column = price(rows[0]?.[1] ?? "").currency
+      // A third column caps how many a player can buy: "(0/10)"
+      const offers = rows.slice(1).flatMap(([item, cell, max]) => {
         const { amount, currency } = price(cell ?? "")
-        return item && amount ? [{ item, price: amount, currency }] : []
+        const limit = Number(max?.match(/\/\s*(\d+)\)/)?.[1]) || undefined
+        return item && amount
+          ? [{ item, price: amount, currency: currency || column, ...(limit && { limit }) }]
+          : []
       })
-      if (offers.length) (event.shops ??= []).push({ name: section, offers })
+      // No title above it: named after its currency ("forge friday token")
+      const name = section || offers[0]?.currency || ""
+      if (offers.length) (event.shops ??= []).push({ name, offers })
     } else if (/Prize Lane/i.test(head) && !event.prizes.steps.length) {
       // A title row ("Grand Prize Lane"), then "#" and the lanes, then a row per step
       const header = rows.findIndex((row) => row[0] === "#")

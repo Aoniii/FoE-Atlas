@@ -402,6 +402,8 @@ const nameKey = (name: string) =>
     .replace(/[’‘]/g, "'")
     .replace(/^\d+ fragments of /, "")
     .replace(/\s*\(x\d+\)$/, "")
+    // Some pages write "Lv.2", the sources "Lv. 2"
+    .replace(/\blv\.\s*/g, "lv. ")
     .replace(/\s+/g, " ")
     .trim()
 const prizeLinks = new Map<string, NonNullable<EventPrize["link"]>>()
@@ -473,6 +475,7 @@ for (const file of existsSync(EVENTS) ? readdirSync(EVENTS) : []) {
         item: eventPrize(offer.item),
         price: offer.price,
         currency: translate(offer.currency),
+        ...(offer.limit && { limit: offer.limit }),
       })),
     })),
     // Each tier lists the boxes of the tiers below and their content: the content is kept
@@ -485,10 +488,12 @@ for (const file of existsSync(EVENTS) ? readdirSync(EVENTS) : []) {
     })),
     ...(eventGuides[event.id] && { guide: eventGuides[event.id] }),
   }
-  // Pictured by its first building prize
-  const image = page.prizes.steps
-    .flatMap((step) => step.prizes)
-    .find((p) => p.link?.kind === "building" && p.link.image)?.link?.image
+  // Pictured by its first building prize, else its first building in a shop (Forge Friday
+  // has no prize lane)
+  const image = [
+    ...page.prizes.steps.flatMap((step) => step.prizes),
+    ...page.shops.flatMap((shop) => shop.offers.map((offer) => offer.item)),
+  ].find((p) => p.link?.kind === "building" && p.link.image)?.link?.image
   const { id, name, family, year, beta } = event
   eventCards.push({ id, name, family, year, beta, ...(live && { live }), ...(image && { image }) })
   writeFileSync(`${EVENTS_OUTPUT}/${event.id}.json`, JSON.stringify(page))

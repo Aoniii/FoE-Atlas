@@ -37,9 +37,10 @@ export type EventLeague = {
   rewards: { count: number; item: string }[]
 }
 
+// An offer may cap how many a player can buy (limit)
 export type EventShop = {
   name: string
-  offers: { item: string; price: number; currency: string }[]
+  offers: { item: string; price: number; currency: string; limit?: number }[]
 }
 
 // A prize as the site shows it: its text (in French too, scripts/event-texts.ts), and the
@@ -76,7 +77,7 @@ export type EventPage = Omit<GameEvent, "quests" | "prizes" | "shops" | "leagues
   live?: EventLive
   shops: {
     name: LocalizedName
-    offers: { item: EventPrize; price: number; currency: LocalizedName }[]
+    offers: { item: EventPrize; price: number; currency: LocalizedName; limit?: number }[]
   }[]
   // How the event works, written by hand (data/event-guides.json)
   guide?: EventGuide
