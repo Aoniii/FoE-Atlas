@@ -5,6 +5,24 @@ export type Release = { version: string; date: string; changes: Localized[] }
 
 export const CHANGELOG: Release[] = [
   {
+    version: "1.0.0-alpha.16",
+    date: "2026-11-25",
+    changes: [
+      {
+        fr: "Événements : Forge Friday 2026, sur les serveurs officiels à partir du vendredi 27 novembre. Ses deux boutiques : la boutique Forge Friday (40 offres en pièces Forge Friday : bâtiments, packs d'amélioration supérieurs, alliés, Fontaine Forge, diamants) et l'échange d'héritage (15 offres en diamants à prix réduit), et une explication de son fonctionnement (pièces achetées en argent réel, perdues à la fermeture de la boutique)",
+        en: "Events: Forge Friday 2026, on the live servers from Friday, November 27. Its two shops: the Forge Friday Store (40 offers for Forge Friday Coins: buildings, Ascended upgrade kits, allies, Forge Fountain, diamonds) and the legacy exchange (15 discounted offers for diamonds), and how it works (coins bought with real money, lost when the store closes)",
+      },
+      {
+        fr: "Événements : les boutiques affichent combien de fois chaque offre peut être achetée (colonne Max), seuls les onglets qui ont du contenu s'affichent, et les dates de la bêta ne sont plus affichées",
+        en: "Events: shops show how many times each offer can be bought (Max column), only tabs with content are shown, and beta dates are no longer shown",
+      },
+      {
+        fr: "Données : version du jeu 1.348 et 40 nouvelles pages du wiki : bâtiments de l'événement hivernal 2026 (Confiserie à la menthe poivrée, Manoir du Gui, Banque de la neige hivernale), Hangar et École de parachutisme du corps aérien des champs de bataille de guilde, le Grand éléphant, les statues du serpent à plumes des expéditions de guilde, et les versions supérieures de l'événement de communauté 2026",
+        en: "Data: game version 1.348 and 40 new wiki pages: Winter Event 2026 buildings, the Guild Battlegrounds' Air Corps Hangar and Parachute School, The Great Elephant, the Guild Expeditions' Feathered Serpent statues, and the Ascended versions from the 2026 Fellowship Event",
+      },
+    ],
+  },
+  {
     version: "1.0.0-alpha.15",
     date: "2026-11-06",
     changes: [
