@@ -5,6 +5,32 @@ export type Release = { version: string; date: string; changes: Localized[] }
 
 export const CHANGELOG: Release[] = [
   {
+    version: "1.0.0-alpha.17",
+    date: "2026-12-01",
+    changes: [
+      {
+        fr: "Événements : l'événement hivernal 2026, sur les serveurs officiels depuis le 1er décembre. Ses 38 quêtes principales et 32 journalières (le jour de chacune), le défi rival de 30 jours, les 76 paliers de la voie des grands prix, ses deux boutiques (Échoppe aux lanternes et Salon des étoiles), les récompenses de ligue et une explication de son fonctionnement (plateau et clochettes, quêtes, calendrier, bâtiments, Marché éternel)",
+        en: "Events: the Winter Event 2026, on the live servers since December 1. Its 38 main and 32 daily quests (the day of each), the 30-day rival challenge, the 76 steps of the grand prize lane, its two shops (Lantern Stall and Starlight Lounge), league rewards and how it works (board and Bells, quests, calendar, buildings, Eternal Market)",
+      },
+      {
+        fr: "Événements : nouvel onglet Calendrier pour les calendriers de l'Avent, avec la récompense et la date de chaque jour",
+        en: "Events: new Calendar tab for advent calendars, with each day's reward and date",
+      },
+      {
+        fr: "Événements : les plus récents d'abord, d'après leur date sur les serveurs officiels",
+        en: "Events: newest first, by their date on the live servers",
+      },
+      {
+        fr: "Images : les récompenses sans page (clochettes, pièces, points de forge, ressources, jetons de bravoure, diamants, tickets, kits âge supérieur et inférieur, rénovation, réversion, stockage, motivation de masse…) ont leur icône du jeu, les packs de sélection qui ne proposent que d'autres packs ont une image, et 9 images de packs d'amélioration qui ne s'affichaient plus sont réparées",
+        en: "Images: rewards with no page of their own (Bells, coins, Forge Points, goods, Valor Tokens, diamonds, tickets, One Up and One Down Kits, renovation, reversion, store building, mass self-aid…) have their game icon, selection kits that only offer other kits have a picture, and 9 upgrade kit pictures that no longer showed are fixed",
+      },
+      {
+        fr: "Noms officiels du jeu pour le Pack de motivation de masse, le Pack de rénovation et le Stockage de bâtiment",
+        en: "The game's official French names for the Mass Self-Aid Kit, Renovation Kit and Store Building",
+      },
+    ],
+  },
+  {
     version: "1.0.0-alpha.16",
     date: "2026-11-25",
     changes: [

@@ -1,7 +1,7 @@
 {
   "name": "foe-atlas",
   "private": true,
-  "version": "1.0.0-alpha.16",
+  "version": "1.0.0-alpha.17",
   "type": "module",
   "scripts": {
     "dev": "pnpm data && vite",
@@ -22,7 +22,8 @@
     "game-entities": "tsx scripts/game-entities.ts",
     "events": "tsx scripts/events.ts",
     "allies": "tsx scripts/allies.ts",
-    "city-from-har": "tsx scripts/city-from-har.ts"
+    "city-from-har": "tsx scripts/city-from-har.ts",
+    "reward-icons": "tsx scripts/reward-icons.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
