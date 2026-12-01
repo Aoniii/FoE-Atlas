@@ -34,12 +34,15 @@ const decode = (text: string) =>
     .replace(/&([a-z]+);/g, (whole, name) => entities[name] ?? whole)
 
 // A cell's text, an icon standing for its title ("reward icon halloween ticket": "halloween
-// ticket")
+// ticket"). A quest icon followed by its own label is left out: "Open a [icon quest winter
+// master key] Master Key" reads "Open a Master Key"
 function cellText(html: string): string {
-  const withIcons = html.replace(
-    /<img[^>]*?(?:title|alt)="([^"]*)"[^>]*>/g,
-    (_, title: string) => ` ${title.replace(/^reward[ _]icon[ _]/i, "").replace(/[-_]/g, " ")} `,
-  )
+  const withIcons = html
+    .replace(/<img[^>]*?(?:title|alt)="icon[ _]quest[^"]*"[^>]*>(?=\s*[A-Za-z])/g, " ")
+    .replace(
+      /<img[^>]*?(?:title|alt)="([^"]*)"[^>]*>/g,
+      (_, title: string) => ` ${title.replace(/^reward[ _]icon[ _]/i, "").replace(/[-_]/g, " ")} `,
+    )
   return decode(withIcons.replace(/<br\s*\/?>/g, " ").replace(/<[^>]+>/g, ""))
     .replace(/\s+/g, " ")
     .trim()
@@ -167,7 +170,8 @@ export function parseEvent(html: string, url: string): GameEvent | undefined {
     const head = (rows[0] ?? []).join(" ")
     if (/Rush Quest/i.test(head)) event.quests.main.push(...questRows(rows))
     else if (/Daily Quest/i.test(head)) event.quests.daily.push(...questRows(rows))
-    else if (/^\s*Rival\b/i.test(rows[0]?.[0] ?? "")) {
+    // "Rival" alone (Halloween), or "Winter Event 2026 – Rival Challenge" next to "#"
+    else if (/^\s*Rival\b/i.test(rows[0]?.[0] ?? "") || /Rival Challenge/i.test(head)) {
       for (const [n, text, reward] of rows.slice(1)) {
         if (QUEST_NUMBER.test(n ?? "")) event.quests.rival.push({ n, text, reward: reward ?? "" })
         else if (/milestone/i.test(text ?? ""))
@@ -196,6 +200,13 @@ export function parseEvent(html: string, url: string): GameEvent | undefined {
       for (const [at, ...prizes] of rows.slice(header + 1)) {
         if (/^\d+$/.test(at ?? "")) event.prizes.steps.push({ at, prizes })
       }
+    } else if (/Calendar/i.test(section) && rows.every((row) => row.length === 2)) {
+      // An advent calendar: a reward per day ("1 | Finish all Special Production"); the same
+      // rewards also come as a grid of pictures, left out
+      const days = rows.flatMap(([day, reward]) =>
+        /^\d+$/.test(day) && reward ? [{ day: Number(day), reward }] : [],
+      )
+      if (days.length) event.calendar = days
     }
   }
   const tiers = leagues(article)

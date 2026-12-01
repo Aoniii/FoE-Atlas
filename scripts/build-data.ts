@@ -33,6 +33,7 @@ import type {
   GameEvent,
 } from "../src/core/event"
 import { eventTranslator } from "./event-texts"
+import { REWARD_ICONS_DIR, rewardIcon } from "./reward-icons"
 import type { GameItems, ItemBuilding, ItemCard, ItemPage } from "../src/core/game-item"
 import { applyUpgradePaths, assetOfImage, fillLevelChains, mergeGameBuildings } from "./merge-game"
 import type { SearchEntry } from "../src/core/search"
@@ -207,10 +208,23 @@ const itemBuilding = (gameId: string): ItemBuilding => {
   const b = byGameId.get(gameId)
   return b ? { id: b.id, name: b.name, image: b.image } : { name: { fr: gameId, en: gameId } }
 }
-const itemCards = new Map<string, ItemCard>()
-for (const item of gameItems.items) {
+const gameItemsById = new Map(gameItems.items.map((item) => [item.id, item]))
+// An item's picture: its own icon, else the building it places or upgrades to, else (a kit that
+// only offers other kits: "Epic Ascended 2026 Selection Kit") its first option's picture
+const itemImage = (item: GameItems["items"][number], depth = 0): string | undefined => {
   const gives = item.upgrades?.[0]?.to ?? item.options?.find((o) => o.building)?.building?.gameId
   const image = item.icon ?? (gives ? byGameId.get(gives)?.image : undefined)
+  if (image || depth > 3) return image
+  for (const option of item.options ?? []) {
+    const next = option.item ? gameItemsById.get(option.item) : undefined
+    const found = next && itemImage(next, depth + 1)
+    if (found) return found
+  }
+  return undefined
+}
+const itemCards = new Map<string, ItemCard>()
+for (const item of gameItems.items) {
+  const image = itemImage(item)
   itemCards.set(item.id, {
     id: item.id,
     kind: item.kind,
@@ -402,8 +416,11 @@ const nameKey = (name: string) =>
     .replace(/[’‘]/g, "'")
     .replace(/^\d+ fragments of /, "")
     .replace(/\s*\(x\d+\)$/, "")
-    // Some pages write "Lv.2", the sources "Lv. 2"
+    // Some pages write "Lv.2", the sources "Lv. 2"; "Didukh Lv. 1" for "Didukh - Lv. 1"
     .replace(/\blv\.\s*/g, "lv. ")
+    .replace(/\s+-\s+(?=lv\. )/g, " ")
+    // "Gold Upgrade Kit" for "Golden Upgrade Kit"
+    .replace(/\bgold (?=upgrade kit|selection kit)/g, "golden ")
     .replace(/\s+/g, " ")
     .trim()
 const prizeLinks = new Map<string, NonNullable<EventPrize["link"]>>()
@@ -441,10 +458,17 @@ const eventLive: Record<string, string> = existsSync("data/event-live.json")
 const eventGuides: Record<string, EventGuide> = existsSync("data/event-guides.json")
   ? JSON.parse(readFileSync("data/event-guides.json", "utf8"))
   : {}
-// A prize or an offer: its building or item when the site has it, else its text in French
-const eventPrize = (text: string): EventPrize => {
+// A prize or an offer: its building or item when the site has it, else its text in French and,
+// for a currency or a consumable, its icon cut from the game's sheet (scripts/reward-icons.ts)
+const eventPrize = (text: string, family?: string): EventPrize => {
   const link = prizeLinks.get(nameKey(text))
-  return link ? { text: { en: text, fr: text }, link } : { text: translate(text) }
+  if (link) return { text: { en: text, fr: text }, link }
+  const icon = rewardIcon(text, family)
+  const file = icon && `${icon}.png`
+  return {
+    text: translate(text),
+    ...(file && existsSync(`${REWARD_ICONS_DIR}/${file}`) && { icon: file }),
+  }
 }
 const eventCards: EventCard[] = []
 const eventFiles = new Set<string>()
@@ -466,13 +490,13 @@ for (const file of existsSync(EVENTS) ? readdirSync(EVENTS) : []) {
       steps: event.prizes.steps.map(({ at, prizes }) => ({
         at,
         // A linked prize shows its building or item's own names
-        prizes: prizes.map(eventPrize),
+        prizes: prizes.map((prize) => eventPrize(prize, event.family)),
       })),
     },
     shops: (event.shops ?? []).map((shop) => ({
       name: translate(shop.name),
       offers: shop.offers.map((offer) => ({
-        item: eventPrize(offer.item),
+        item: eventPrize(offer.item, event.family),
         price: offer.price,
         currency: translate(offer.currency),
         ...(offer.limit && { limit: offer.limit }),
@@ -484,7 +508,11 @@ for (const file of existsSync(EVENTS) ? readdirSync(EVENTS) : []) {
       top: league.top,
       rewards: league.rewards
         .filter((reward) => !/League Reward$/i.test(reward.item))
-        .map((reward) => ({ count: reward.count, item: eventPrize(reward.item) })),
+        .map((reward) => ({ count: reward.count, item: eventPrize(reward.item, event.family) })),
+    })),
+    calendar: (event.calendar ?? []).map(({ day, reward }) => ({
+      day,
+      reward: eventPrize(reward, event.family),
     })),
     ...(eventGuides[event.id] && { guide: eventGuides[event.id] }),
   }
@@ -501,7 +529,9 @@ for (const file of existsSync(EVENTS) ? readdirSync(EVENTS) : []) {
 }
 for (const file of readdirSync(EVENTS_OUTPUT))
   if (!eventFiles.has(file)) rmSync(`${EVENTS_OUTPUT}/${file}`)
-eventCards.sort((a, b) => (b.beta?.start ?? "").localeCompare(a.beta?.start ?? ""))
+// Newest first: by start on the live servers, else on the beta
+const eventStart = (card: EventCard) => card.live?.start ?? card.beta?.start ?? ""
+eventCards.sort((a, b) => eventStart(b).localeCompare(eventStart(a)))
 writeFileSync(`${OUTPUT}/events.json`, JSON.stringify(eventCards))
 if (untranslated.size) {
   console.log(`Event texts with no French yet (data/event-texts.json, ${untranslated.size}):`)

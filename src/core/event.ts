@@ -29,6 +29,8 @@ export type GameEvent = {
   shops?: EventShop[]
   // League tiers: the share of players reaching each, and what it gives
   leagues?: EventLeague[]
+  // An advent calendar (Winter Event): what each day gives
+  calendar?: { day: number; reward: string }[]
 }
 
 export type EventLeague = {
@@ -48,6 +50,8 @@ export type EventShop = {
 export type EventPrize = {
   text: LocalizedName
   link?: { kind: "building" | "item" | "ally"; id: string; name: LocalizedName; image?: string }
+  // No page of its own (a currency, a consumable): its icon in public/reward-icons/
+  icon?: string
 }
 
 // When it starts on the live servers (ISO date and time, data/event-live.json): a daily
@@ -68,7 +72,8 @@ export type EventPageQuest = { n: string; text: LocalizedName; reward: Localized
 export type EventPageRivalStep = EventPageQuest | { milestone: LocalizedName }
 
 // One event (public/data/events/<id>.json): texts translated, prizes linked to the site's pages
-export type EventPage = Omit<GameEvent, "quests" | "prizes" | "shops" | "leagues"> & {
+export type EventPage = Omit<GameEvent, "quests" | "prizes" | "shops" | "leagues" | "calendar"> & {
+  calendar: { day: number; reward: EventPrize }[]
   leagues: {
     name: LocalizedName
     top: number

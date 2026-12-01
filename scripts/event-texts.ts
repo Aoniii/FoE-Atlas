@@ -39,8 +39,10 @@ export function eventTranslator(
   // A text as a whole (a reward, a prize), else cut at its AND / OR (a quest)
   const translate = (text: string): LocalizedName => {
     if (!text) return { en: text, fr: text }
-    const key = template(text).key
-    if (fr.has(key)) return { en: en.get(key) ?? text, fr: part(text) }
+    const { key, numbers } = template(text)
+    // An English entry takes the text's numbers too ("{0} Starlight Coins")
+    const english = en.get(key)?.replace(/\{(\d+)\}/g, (_, i) => numbers[Number(i)] ?? "")
+    if (fr.has(key)) return { en: english ?? text, fr: part(text) }
     const pieces = text.split(/ (AND|OR) /)
     return {
       en: text,

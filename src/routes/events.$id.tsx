@@ -8,7 +8,7 @@ export const Route = createFileRoute("/events/$id")({
   // Open tab, kept in the URL so the way back from a prize lands on it
   validateSearch: z.object({
     tab: z
-      .enum(["guide", "main", "daily", "rival", "prizes", "shops", "leagues"])
+      .enum(["guide", "main", "daily", "rival", "prizes", "calendar", "shops", "leagues"])
       .optional()
       .catch(undefined),
   }),

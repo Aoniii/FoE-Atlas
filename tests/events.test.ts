@@ -94,3 +94,45 @@ describe("foebeta league tiers", () => {
     ])
   })
 })
+
+describe("foebeta winter event: rival challenge, advent calendar, quest icons", () => {
+  const html = `<article><h1>Winter Event 2026</h1>
+<h2>Rival Challenge</h2>
+<table><tr><th>#</th><th>Winter Event 2026 – Rival Challenge</th><th>Reward</th></tr>
+<tr><td>1</td><td>Open a <img title="icon quest winter master key" alt=""> Master Key on the board 1 time</td><td>2 <img title="winter icon booster toy snowball blast"></td></tr>
+<tr><td></td><td>Milestone</td><td>5 <img title="icon quest winter token rare"></td></tr></table>
+<h2>The Winter Calendar</h2>
+<table><tr><td>1</td><td>Finish all Special Production</td></tr>
+<tr><td>2</td><td><img title="Didukh Lv. 1"></td></tr></table>
+</article>`
+  const event = parseEvent(html, "https://foebeta.com/events/winter-event-2026/")!
+
+  it("reads a rival challenge whose header is in the second column", () => {
+    expect(event.quests.rival).toEqual([
+      {
+        n: "1",
+        text: "Open a Master Key on the board 1 time",
+        reward: "2 winter icon booster toy snowball blast",
+      },
+      { milestone: "5 icon quest winter token rare" },
+    ])
+  })
+
+  it("reads a reward per calendar day", () => {
+    expect(event.calendar).toEqual([
+      { day: 1, reward: "Finish all Special Production" },
+      { day: 2, reward: "Didukh Lv. 1" },
+    ])
+  })
+
+  it("gives an English entry the text's numbers", () => {
+    const { translate } = eventTranslator(
+      { "{0} icon quest winter token rare": "{0} pièces étincelantes" },
+      { "{0} icon quest winter token rare": "{0} Starlight Coins" },
+    )
+    expect(translate("5 icon quest winter token rare")).toEqual({
+      en: "5 Starlight Coins",
+      fr: "5 pièces étincelantes",
+    })
+  })
+})

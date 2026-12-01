@@ -16,6 +16,7 @@ import {
 } from "../src/core/game-item"
 
 const HAR = "scripts/.cache/har"
+const AGENT = "FoE-Atlas/1.0 (+https://github.com/Aoniii/FoE-Atlas)"
 
 type Lang = "fr" | "en"
 
@@ -60,21 +61,44 @@ function metadata<T>(folder: string, className: string): T[] {
   return []
 }
 
-// Item picture URLs of the wiki pages: .../reward_icons/reward_icon_<asset>-<hash>.png
-function wikiIcons(): Map<string, string> {
-  const icons = new Map<string, string>()
+// Item picture URLs of the wiki pages: .../reward_icons/reward_icon_<asset>-<hash>.png. A page
+// may still show an older picture of the same item, whose address the image server no longer
+// serves: with several, the first one it answers is kept
+async function wikiIcons(): Promise<Map<string, string>> {
+  const candidates = new Map<string, Set<string>>()
   for (const lang of ["fr", "en"]) {
     const file = `scripts/.cache/${lang}.json`
     if (!existsSync(file)) continue
     const urls = readFileSync(file, "utf8").matchAll(
       /https:\/\/[a-z0-9.]+\/assets\/shared\/icons\/reward_icons\/reward_icon_([A-Za-z0-9_]+)-[0-9a-f]+\.png/g,
     )
-    for (const [url, asset] of urls) icons.set(asset, url)
+    for (const [url, asset] of urls) {
+      const set = candidates.get(asset) ?? new Set()
+      set.add(url)
+      candidates.set(asset, set)
+    }
+  }
+  const icons = new Map<string, string>()
+  for (const [asset, urls] of candidates) {
+    const list = [...urls]
+    // The same picture from another language's server is the same address
+    const hashes = new Set(list.map((url) => url.split("-").at(-1)))
+    let kept = list.at(-1)!
+    if (hashes.size > 1) {
+      for (const url of list) {
+        const response = await fetch(url, { method: "HEAD", headers: { "User-Agent": AGENT } })
+        if (response.ok) {
+          kept = url
+          break
+        }
+      }
+    }
+    icons.set(asset, kept)
   }
   return icons
 }
 
-function main() {
+async function main() {
   const folders = (
     process.argv.length > 2
       ? process.argv.slice(2).map((name) => (name.includes("/") ? name : `${HAR}/${name}`))
@@ -84,7 +108,7 @@ function main() {
     .sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs)
   if (!folders.length) throw new Error(`No capture in ${HAR} (pnpm har-extract)`)
 
-  const icons = wikiIcons()
+  const icons = await wikiIcons()
   const items = new Map<string, GameItem>()
   const paths = new Map<string, UpgradePath>()
   const named = new Map<string, Partial<Record<Lang, { name: string; description: string }>>>()

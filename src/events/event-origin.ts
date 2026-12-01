@@ -1,6 +1,6 @@
 import { useLayoutEffect } from "react"
 
-export type EventTab = "prizes" | "shops" | "leagues"
+export type EventTab = "prizes" | "shops" | "leagues" | "calendar"
 
 // The event a page was opened from (a prize or a shop offer), carried from link to link
 export type EventOrigin = { event?: string; eventTab?: EventTab }

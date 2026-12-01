@@ -14,7 +14,7 @@ const backClass =
 const cellClass = "border-b px-3 py-2 align-top"
 const headClass = "border-b px-3 py-2 text-left font-medium"
 
-type Tab = "guide" | "main" | "daily" | "rival" | "prizes" | "shops" | "leagues"
+type Tab = "guide" | "main" | "daily" | "rival" | "prizes" | "calendar" | "shops" | "leagues"
 
 // One event: its quests, its rival quests and its prize lane, each tab only when the event
 // has some (Forge Friday is only shops)
@@ -27,6 +27,7 @@ export function EventPage() {
     ...(event.quests.daily.length ? (["daily"] as const) : []),
     ...(event.quests.rival.length ? (["rival"] as const) : []),
     ...(event.prizes.steps.length ? (["prizes"] as const) : []),
+    ...(event.calendar.length ? (["calendar"] as const) : []),
     ...(event.shops.length ? (["shops"] as const) : []),
     ...(event.leagues.length ? (["leagues"] as const) : []),
   ]
@@ -92,6 +93,9 @@ export function EventPage() {
       {tab === "guide" && event.guide && <Guide guide={event.guide} />}
       {tab === "shops" && <Shops event={event.id} shops={event.shops} />}
       {tab === "leagues" && <Leagues event={event.id} leagues={event.leagues} />}
+      {tab === "calendar" && (
+        <Calendar event={event.id} days={event.calendar} start={event.live?.start} />
+      )}
       {tab === "prizes" && (
         <PrizeTable event={event.id} lanes={event.prizes.lanes} steps={event.prizes.steps} />
       )}
@@ -101,7 +105,8 @@ export function EventPage() {
 
 const questCount = (steps: EventPageRivalStep[]) => steps.filter((s) => "n" in s).length
 
-// A quest per row; daily quests with their day on the live servers, when known
+// A quest per row; daily quests with their day on the live servers, when known: the k-th
+// daily quest on the k-th day, whatever its number (the Winter Event's go on from 39)
 function QuestTable({ quests, start }: { quests: EventPageRivalStep[]; start?: string }) {
   const { t, locale } = useI18n()
   if (!quests.length) return <p className="text-muted-foreground">{t.events.none}</p>
@@ -123,7 +128,7 @@ function QuestTable({ quests, start }: { quests: EventPageRivalStep[]; start?: s
                 <td className={cn(cellClass, "font-mono text-muted-foreground")}>{quest.n}</td>
                 {start && (
                   <td className={cn(cellClass, "whitespace-nowrap")}>
-                    {questDay(start, Number.parseInt(quest.n), locale)}
+                    {questDay(start, k + 1, locale)}
                   </td>
                 )}
                 <td className={cellClass}>{localized(quest.text, locale)}</td>
@@ -179,6 +184,47 @@ function PrizeTable({
                   <Prize prize={prize} event={event} />
                 </td>
               ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+// Advent calendar: a reward per day, with its date on the live servers when known
+function Calendar({
+  event,
+  days,
+  start,
+}: {
+  event: string
+  days: EventPage["calendar"]
+  start?: string
+}) {
+  const { t, locale } = useI18n()
+  return (
+    <div className="overflow-x-auto rounded-lg border">
+      <table className="w-full border-collapse text-sm">
+        <thead className="bg-muted/40 text-muted-foreground">
+          <tr>
+            <th className={cn(headClass, "w-12")}>#</th>
+            {start && <th className={cn(headClass, "w-28")}>{t.events.day}</th>}
+            <th className={headClass}>{t.events.reward}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {days.map(({ day, reward }) => (
+            <tr key={day} className="last:[&>td]:border-0">
+              <td className={cn(cellClass, "font-mono text-muted-foreground")}>{day}</td>
+              {start && (
+                <td className={cn(cellClass, "whitespace-nowrap")}>
+                  {questDay(start, day, locale)}
+                </td>
+              )}
+              <td className={cellClass}>
+                <Prize prize={reward} event={event} tab="calendar" />
+              </td>
             </tr>
           ))}
         </tbody>
@@ -302,7 +348,20 @@ function Leagues({ event, leagues }: { event: string; leagues: EventPage["league
 function Prize({ prize, event, tab }: { prize: EventPrize; event: string; tab?: EventTab }) {
   const { locale } = useI18n()
   const { link } = prize
-  if (!link) return <span>{localized(prize.text, locale)}</span>
+  if (!link)
+    return (
+      <span className="flex items-center gap-2">
+        {prize.icon && (
+          <img
+            src={`${import.meta.env.BASE_URL}reward-icons/${prize.icon}`}
+            alt=""
+            loading="lazy"
+            className="size-8 shrink-0 object-contain p-1"
+          />
+        )}
+        <span>{localized(prize.text, locale)}</span>
+      </span>
+    )
   const fragments = prize.text.en.match(/^(\d+) Fragments of /i)?.[1]
   const name = localized(link.name, locale)
   const remember = () => rememberEventScroll(event, tab ?? "prizes")
